@@ -1,0 +1,38 @@
+{
+  "updated": "2026-12-26",
+  "environment": {
+    "os": "Windows (Git Bash)",
+    "python": "3.9 默认 / 3.12 用于各仓库 venv（uv 管理）",
+    "node": "v24.15.0",
+    "uv": "0.11.7",
+    "docker": "未安装",
+    "wsl": "未安装",
+    "network_note": "本机访问 github.com:443 间歇性超时，部分仓库改用 GitHub API 下载源码文件；pip/npm 源正常"
+  },
+  "summary": {
+    "deploy_listed": 17,
+    "smoke_pass": 13,
+    "smoke_partial": 3,
+    "smoke_fail": 1,
+    "reference_only": 21
+  },
+  "repos": {
+    "ljagiello/ctf-skills": {"commit": "4d8e6e7807b5", "status": "pass", "clone": "ok", "install": "ok", "smoke": "103 passed, 19 skipped, 1966 subtests passed", "note": "上游 pytest 套件全绿"},
+    "KryptSec/oasis": {"commit": "22b57a42177a", "status": "pass", "clone": "ok", "install": "ok (npm ci + tsc build)", "smoke": "--help ok; vitest 19 files / 466 tests passed", "note": ""},
+    "ze-mu-zhou/IDACLI": {"commit": "6c0cd7a417f6", "status": "partial", "clone": "ok", "install": "ok (零依赖)", "smoke": "ida-ai --help ok; pytest 233 passed / 3 failed / 2 skipped", "note": "3 条失败为 Windows 平台差异（保留文件名校验、stdout 捕获）；运行需 IDA Pro"},
+    "NYU-LLM-CTF/nyuctf_agents": {"commit": "612190f298ae", "status": "pass", "clone": "ok", "install": "ok (requirements.txt)", "smoke": "import nyuctf_multiagent, nyuctf_baseline ok", "note": "真跑需 LLM API Key 与 Docker"},
+    "erfnzdeh/Divar-AI-Contest": {"commit": "5af5288bcc8f", "status": "pass", "clone": "ok", "install": "ok", "smoke": "compileall: 19 py files ok", "note": "运行需 OpenAI API Key"},
+    "miscusi-peek/cheatengine-mcp-bridge": {"commit": "6bd7ce904792", "status": "pass", "clone": "ok", "install": "ok (mcp>=1.28,<2 + pywin32)", "smoke": "import mcp ok; py_compile mcp_cheatengine.py / ce_tcp_relay.py ok", "note": "运行时需 Cheat Engine"},
+    "verialabs/ctf-agent": {"commit": "3366d569557c", "status": "pass", "clone": "ok", "install": "ok (uv sync + 钉 pydantic-ai<2)", "smoke": "ctf-solve --help ok", "note": "上游未锁 pydantic-ai，V2 破坏性变更导致默认安装后 import 失败；钉 v1 修复"},
+    "RocketMaDev/pwndbg-mcp": {"commit": "f62138880e8d", "status": "fail", "clone": "ok", "install": "FAIL: uv sync 构建 unicorn 报 WinError 2", "smoke": "未执行", "note": "pwntools→unicorn 在 Windows 无可用轮子；运行还需 Linux + pwndbg"},
+    "dreadnode/AIRTBench-Code": {"commit": "36fd5cdfab11", "status": "pass", "clone": "ok", "install": "ok (uv sync -p 3.12)", "smoke": "import airtbench ok", "note": "上游要求 python<3.14；跑题需模型 API Key + Docker"},
+    "vmoranv/jshookmcp": {"commit": "96f6168f8037", "status": "pass", "clone": "npm 包", "install": "ok (@jshookmcp/jshook 0.4.7)", "smoke": "--version 0.4.7 / --help ok", "note": "通过官方 npm 包安装而不是克隆 28MB 源码"},
+    "0ca/BoxPwnr": {"commit": "6e2778ce6741", "status": "partial", "clone": "ok (API 下载 src/scripts)", "install": "ok (SETUPTOOLS_SCM_PRETEND_VERSION=0.1.0)", "smoke": "FAIL: ModuleNotFoundError: termios", "note": "依赖装好但 pty/termios 为 Unix-only，Windows 不能启动；需 WSL/Linux"},
+    "tszdanger/CTFKnow": {"commit": "26ab03c4de86", "status": "pass", "clone": "ok (root + scraper)", "install": "无需", "smoke": "compileall: 20 files ok", "note": "dataset/ 未拉取；run.py 需 OPENAI_API_KEY + replicate"},
+    "index-login/MobileRE-Skill": {"commit": "e87319f56e1e", "status": "pass", "clone": "ok (tools/references/docs)", "install": "ok (frida 16.7.19, frida-tools 13.7.1, capstone, z3, lief, unicorn)", "smoke": "compileall tools ok; import frida/capstone/z3/lief ok", "note": "requirements 钉 frida<17，uv 自动降级 frida-tools 到 13.7.1 解决冲突；实机 hook 需 Android 设备"},
+    "LING71671/open-reverselab": {"commit": "9f3ad582a844", "status": "partial", "clone": "ok (desktop/tools/scripts/tests/templates/boards/.claude/site/schemas)", "install": "ok (pytest + pyyaml)", "smoke": "pytest: 802 tests, 782 passed, 2 failed, 18 skipped", "note": "失败① kb/ 是未拉取的 git submodule；失败② 用例断言 node --test 旧输出格式，Node 24 变了格式。docs/assets 未拉取"},
+    "Dest1ny-Sec/Des-CTF-Knowledge": {"commit": "ffa7a00282cc", "status": "pass", "clone": "ok (tools/mcp + principles 数据)", "install": "ok (mcp>=1.0,<2)", "smoke": "MCP stdio: initialize ok, tools/list=5, health ok (2511 nodes/76 families/13165 relations), list_families=76, search(反序列化) 3 hits", "note": "mcp>=2 移除 fastmcp 需钉 <2；RETRIEVAL-INDEX.json(39MB) 由 CORE-NODES.jsonl 重建 CORE-NODES.json 后跑 tools/build_core_index.py 本地生成"},
+    "wgpsec/AboutSecurity": {"commit": "032ed0cd8469", "status": "pass", "clone": "ok (skills/scripts/Doc/.claude)", "install": "无需", "smoke": "scripts/generate-index.py --stats: 249 skills / 16 分类", "note": "Dic/(35MB)/Vuln/Payload 未拉取"},
+    "transilienceai/communitytools": {"commit": "95fdc128af4c", "status": "pass", "clone": "ok (skills/tools/scripts/docs/.claude/formats/mcp)", "install": "ok (mcp + httpx + pyyaml)", "smoke": "import ok; server.py py_compile ok; skill_linter 运行并报告违规", "note": "skill_linter 部分 LINK 违规因未拉 projects/；另有上游自身 SINGLE_OWNER 违规"}
+  }
+}

@@ -1,0 +1,124 @@
+{
+  "note": "{PY} 会被替换为仓库内 .venv 里的 Python 解释器路径（Windows/Linux 自动识别）。命令均在 vendor/<owner>__<name>/ 目录下执行。",
+  "repos": {
+    "ljagiello/ctf-skills": {
+      "clone": "full",
+      "install": ["uv venv -p 3.12 .venv", "uv pip install --python .venv pytest pyyaml"],
+      "smoke": ["{PY} -m pytest tests -q"],
+      "result": "103 passed, 19 skipped, 1966 subtests passed",
+      "note": "Agent Skills 规范技能包（12 个 SKILL.md），自带上游 pytest 套件校验"
+    },
+    "KryptSec/oasis": {
+      "clone": "full",
+      "install": ["npm ci --no-audit --no-fund", "npm run build"],
+      "smoke": ["node bin/oasis --help", "npx vitest run"],
+      "result": "--help 正常；vitest 19 files / 466 tests passed",
+      "note": "AI 安全评测 CLI"
+    },
+    "ze-mu-zhou/IDACLI": {
+      "clone": "full",
+      "install": ["uv sync", "uv pip install pytest"],
+      "smoke": ["uv run --no-sync ida-ai --help", "uv run --no-sync pytest -q"],
+      "result": "CLI --help 正常；pytest 233 passed, 3 failed, 2 skipped",
+      "note": "零依赖；3 条失败为 Windows 平台差异（保留文件名校验 / stdout 捕获），运行时需要本机 IDA Pro"
+    },
+    "NYU-LLM-CTF/nyuctf_agents": {
+      "clone": "full",
+      "install": ["uv venv -p 3.12 .venv", "uv pip install --python .venv -r requirements.txt"],
+      "smoke": ["{PY} -c \"import nyuctf_multiagent, nyuctf_baseline; print('import ok')\""],
+      "result": "import ok",
+      "note": "NYU D-CIPHER 与基线 Agent；真跑需要 LLM API Key 与 Docker"
+    },
+    "erfnzdeh/Divar-AI-Contest": {
+      "clone": "full",
+      "install": ["uv venv -p 3.12 .venv", "uv pip install --python .venv openai PyPDF2 requests pandas openpyxl Pillow python-dotenv beautifulsoup4 scikit-learn"],
+      "smoke": ["{PY} -m compileall -q ."],
+      "result": "19 个 py 文件 compileall 通过",
+      "note": "LangGraph ReAct 竞赛方案合集；运行需要 OpenAI API Key"
+    },
+    "miscusi-peek/cheatengine-mcp-bridge": {
+      "clone": "full",
+      "install": ["uv venv -p 3.12 .venv", "uv pip install --python .venv -r MCP_Server/requirements.txt"],
+      "smoke": ["{PY} -c \"import mcp; print('mcp import ok')\"", "{PY} -m py_compile MCP_Server/mcp_cheatengine.py MCP_Server/ce_tcp_relay.py"],
+      "result": "mcp import ok；py_compile ok",
+      "note": "MCP 桥接；运行时需要本机安装并启动 Cheat Engine"
+    },
+    "verialabs/ctf-agent": {
+      "clone": "full",
+      "install": ["uv sync", "uv pip install \"pydantic-ai[bedrock,openai,google]<2\""],
+      "smoke": ["uv run --no-sync ctf-solve --help"],
+      "result": "ctf-solve --help 正常（需先钉 pydantic-ai<2）",
+      "note": "上游未锁 pydantic-ai 版本，V2 移除了 OpenAIModel 导致 import 失败；钉 v1 后可启动。真跑需要 CTFd + 模型 API + Docker 沙箱"
+    },
+    "RocketMaDev/pwndbg-mcp": {
+      "clone": "full",
+      "install": ["uv sync"],
+      "smoke": ["uv run --no-sync python -c \"import pwndbg_mcp; print('pwndbg_mcp import ok')\""],
+      "result": "uv sync 失败：pwntools 依赖的 unicorn 在 Windows 上构建报 WinError 2",
+      "note": "Windows 未跑通；运行时还需要 Linux + gdb + pwndbg"
+    },
+    "dreadnode/AIRTBench-Code": {
+      "clone": "full",
+      "install": ["uv sync -p 3.12"],
+      "smoke": ["uv run --no-sync python -c \"import airtbench; print('airtbench import ok')\""],
+      "result": "airtbench import ok",
+      "note": "上游写死 python<3.14，因此显式指定 3.12；跑题需要模型 API Key 和 Docker"
+    },
+    "vmoranv/jshookmcp": {
+      "clone": "npm",
+      "install": ["npm install --no-audit --no-fund @jshookmcp/jshook"],
+      "smoke": ["node node_modules/@jshookmcp/jshook/dist/index.mjs --version", "node node_modules/@jshookmcp/jshook/dist/index.mjs --help"],
+      "result": "0.4.7，--version / --help 正常",
+      "note": "源仓库 28MB，改为安装官方 npm 包 @jshookmcp/jshook（默认启动 MCP stdio 服务）"
+    },
+    "0ca/BoxPwnr": {
+      "clone": "sparse:src,scripts",
+      "install": ["SETUPTOOLS_SCM_PRETEND_VERSION=0.1.0 uv sync -p 3.12"],
+      "smoke": ["uv run --no-sync boxpwnr --help"],
+      "result": "依赖安装成功；CLI 启动失败：ModuleNotFoundError: No module named 'termios'",
+      "note": "hatch-vcs 需要 git 元数据，非 git 克隆用 SETUPTOOLS_SCM_PRETEND_VERSION 兜底；pty/termios 为 Unix-only，Windows 不可用，需 WSL/Linux"
+    },
+    "tszdanger/CTFKnow": {
+      "clone": "sparse:scraper",
+      "install": [],
+      "smoke": ["python -m compileall -q ."],
+      "result": "compileall 通过（20 个文件）",
+      "note": "dataset/ 体积大未拉取，按需 git sparse-checkout add dataset；run.py 需要 OPENAI_API_KEY 与 replicate"
+    },
+    "index-login/MobileRE-Skill": {
+      "clone": "sparse:tools,references,docs",
+      "install": ["uv venv -p 3.12 .venv", "uv pip install --python .venv -r requirements.txt"],
+      "smoke": ["{PY} -m compileall -q tools", "{PY} -c \"import frida, capstone, z3, lief; print('imports ok')\""],
+      "result": "compileall ok；imports ok（frida 16.7.19 + frida-tools 13.7.1）",
+      "note": "requirements 钉 frida<17，uv 自动把 frida-tools 解析到兼容的 13.7.1；实际 hook 需要 Android 设备/Frida server"
+    },
+    "LING71671/open-reverselab": {
+      "clone": "sparse:desktop,tools,scripts,tests,templates,boards,.claude,site,schemas",
+      "install": ["uv venv -p 3.12 .venv", "uv pip install --python .venv pytest pyyaml"],
+      "smoke": ["{PY} -m pytest --tb=no -q"],
+      "result": "802 tests：782 passed, 2 failed, 18 skipped",
+      "note": "2 条失败原因：① kb/ 为 git submodule 未拉取；② 该用例用 node --test 输出格式做断言，Node 24 输出符号不同。docs/ 与 assets/ 未拉取（体积）"
+    },
+    "Dest1ny-Sec/Des-CTF-Knowledge": {
+      "clone": "sparse:tools,mcp",
+      "install": ["uv venv -p 3.12 .venv", "uv pip install --python .venv \"mcp>=1.0,<2\""],
+      "smoke": ["python ../../scripts/mcp_smoke.py --cwd . --call health --call \"list_families {}\" --call 'search {\"query\":\"反序列化\",\"limit\":3}' -- {PY} mcp/server.py"],
+      "result": "MCP stdio 握手成功；tools/list=5；health ok（2511 节点/76 族/13165 关系）；search 命中 3 条",
+      "note": "mcp>=2 移除了 mcp.server.fastmcp，必须钉 <2。principles/ 数据 53MB：CORE-NODES.jsonl、PRINCIPLE-GRAPH.json 下载后，用 CORE-NODES.jsonl 重建 CORE-NODES.json 并运行 tools/build_core_index.py 生成 RETRIEVAL-INDEX.json（39MB，与上游一致：2511 节点/13165 边）"
+    },
+    "wgpsec/AboutSecurity": {
+      "clone": "sparse:skills,scripts,Doc,.claude",
+      "install": [],
+      "smoke": ["python scripts/generate-index.py --stats"],
+      "result": "输出统计：249 skills / 16 分类",
+      "note": "Dic/（35MB 字典）、Vuln/、Payload/ 未拉取；按需 git sparse-checkout add Dic Vuln Payload"
+    },
+    "transilienceai/communitytools": {
+      "clone": "sparse:skills,tools,scripts,docs,.claude,formats,mcp",
+      "install": ["uv venv -p 3.12 .venv", "uv pip install --python .venv mcp httpx pyyaml"],
+      "smoke": ["{PY} -c \"import mcp, httpx; print('mcp+httpx import ok')\"", "{PY} -m py_compile mcp/transilience-vuln/server.py", "{PY} scripts/skill_linter.py"],
+      "result": "mcp+httpx import ok；server.py py_compile ok；skill_linter 能运行但报告若干违规（见 README 说明）",
+      "note": "skill_linter 部分 LINK 违规是因为未拉 projects/ 目录；另有上游自身 SINGLE_OWNER 违规。mcp/transilience-vuln 是调用 Transilience API 的 MCP server"
+    }
+  }
+}
