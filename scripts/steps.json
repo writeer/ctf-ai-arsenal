@@ -119,6 +119,176 @@
       "smoke": ["{PY} -c \"import mcp, httpx; print('mcp+httpx import ok')\"", "{PY} -m py_compile mcp/transilience-vuln/server.py", "{PY} scripts/skill_linter.py"],
       "result": "mcp+httpx import ok；server.py py_compile ok；skill_linter 能运行但报告若干违规（见 README 说明）",
       "note": "skill_linter 部分 LINK 违规是因为未拉 projects/ 目录；另有上游自身 SINGLE_OWNER 违规。mcp/transilience-vuln 是调用 Transilience API 的 MCP server"
+    },
+
+    "Tencent/AI-Infra-Guard": {
+      "clone": "none",
+      "env": {
+        "UV_CACHE_DIR": "E:\\uvcache",
+        "UV_INDEX_URL": "https://mirrors.aliyun.com/pypi/simple/",
+        "UV_LINK_MODE": "copy"
+      },
+      "install": [
+        "uv venv -p 3.12 .venv",
+        "uv pip install --python .venv\\Scripts\\python.exe aig-skill-scan==0.2.2 aig-mcp-scan==0.2.0 aig-agent-scan==0.1.0 aig-infra-scan==0.1.0"
+      ],
+      "smoke": [
+        ".venv\\Scripts\\aig-skill-scan.exe --help",
+        ".venv\\Scripts\\aig-mcp-scan.exe --help",
+        ".venv\\Scripts\\aig-agent-scan.exe --help",
+        ".venv\\Scripts\\aig-infra-scan.exe --help"
+      ],
+      "result": "四个 PyPI CLI 的 --help 均 rc=0；深度 LLM 扫描需 API Key，完整 Go/Web/Docker 平台未部署",
+      "note": "PyPI 包分别对应 Skill/MCP/Agent/基础设施扫描；只对本地仓库、MCP 配置和自有/授权目标使用"
+    },
+    "highflame-ai/ramparts": {
+      "clone": "none",
+      "artifacts": [
+        {
+          "url": "https://github.com/highflame-ai/ramparts/releases/download/v0.9.1/ramparts-windows-x86_64.exe",
+          "path": "ramparts.exe",
+          "size": 22499328
+        }
+      ],
+      "install": [],
+      "smoke": [
+        "ramparts.exe --version",
+        "ramparts.exe skills scan ..\\ljagiello__ctf-skills\\ctf-web\\SKILL.md --json --timeout 30 > ramparts-skill-smoke.json",
+        "{PY} -c \"import json; d=json.load(open('ramparts-skill-smoke.json', encoding='utf-8')); print('ramparts skill scan:', d.get('status'), len(d.get('prompts', [])), 'prompt(s)')\""
+      ],
+      "result": "ramparts 0.9.1；本地 ctf-web/SKILL.md 扫描 status=Success，解析出 1 个 prompt",
+      "note": "Windows x86_64 官方 Release 单文件；可输出 JSON/SARIF，MCP stdio 子命令为 ramparts.exe mcp-stdio"
+    },
+    "NVIDIA/garak": {
+      "clone": "none",
+      "env": {
+        "UV_CACHE_DIR": "E:\\uvcache",
+        "UV_INDEX_URL": "https://mirrors.aliyun.com/pypi/simple/",
+        "UV_LINK_MODE": "copy"
+      },
+      "install": [
+        "uv venv -p 3.12 .venv",
+        "uv pip install --python .venv\\Scripts\\python.exe garak==0.18.0"
+      ],
+      "smoke": [
+        "{PY} -m garak --version",
+        "{PY} -m garak --help"
+      ],
+      "result": "garak LLM vulnerability scanner v0.18.0；--help rc=0",
+      "note": "依赖较大（含 torch/transformers 等）；真实探针需要配置目标 generator/model/API Key，先做离线 CLI 冒烟"
+    },
+    "promptfoo/promptfoo": {
+      "clone": "npm",
+      "env": {
+        "npm_config_registry": "https://registry.npmmirror.com"
+      },
+      "install": ["npm install --no-audit --no-fund promptfoo@0.128.0"],
+      "smoke": [
+        "node node_modules\\promptfoo\\dist\\src\\entrypoint.js --version",
+        "node node_modules\\promptfoo\\dist\\src\\entrypoint.js --help"
+      ],
+      "result": "promptfoo 0.128.0 CLI 可启动；红队/评测需另行提供模型 Provider、目标与配置",
+      "note": "使用官方 npm 包而非克隆完整 TypeScript 源码；命令中的 entrypoint.js 同时提供 promptfoo/pf bin"
+    },
+    "sinewaveai/agent-security-scanner-mcp": {
+      "clone": "npm",
+      "env": {
+        "npm_config_registry": "https://registry.npmmirror.com"
+      },
+      "install": ["npm install --no-audit --no-fund agent-security-scanner-mcp@4.5.10"],
+      "smoke": [
+        "node node_modules\\agent-security-scanner-mcp\\index.js --help",
+        "{PY} ..\\..\\scripts\\mcp_smoke.py --cwd . --timeout 30 -- node node_modules\\agent-security-scanner-mcp\\index.js"
+      ],
+      "result": "2026-12-27 deploy.py 统一部署/冒烟 rc=0；逐项结构化返回码与尾部输出见 reports/status.json",
+      "note": "官方 npm 包；无参数 index.js 作为 stdio MCP Server。scan-project/scan-mcp/scan-packages 只扫描本地或授权代码"
+    },
+    "google/mantis": {
+      "clone": "full",
+      "install": [],
+      "smoke": ["{PY} test_skills_integrity.py"],
+      "result": "2026-12-27 deploy.py 统一部署/冒烟 rc=0；逐项结构化返回码与尾部输出见 reports/status.json",
+      "note": "零第三方依赖的 Skills 完整性测试会调用 git ls-files；reference/ 下完整 Agent 参考实现的额外依赖与模型 Key 未配置"
+    },
+    "agentgg-dev/agentgg": {
+      "clone": "npm",
+      "env": {
+        "npm_config_registry": "https://registry.npmmirror.com"
+      },
+      "install": ["npm install --no-audit --no-fund agentgg@0.1.29"],
+      "smoke": [
+        "node node_modules\\agentgg\\dist\\cli.js --version",
+        "node node_modules\\agentgg\\dist\\cli.js --help"
+      ],
+      "result": "2026-12-27 deploy.py 统一部署/冒烟 rc=0；逐项结构化返回码与尾部输出见 reports/status.json",
+      "note": "Agentic SAST 官方 npm CLI；支持 BYOK，真实审计结果需人工验证，不自动应用补丁"
+    },
+    "nealbridges/VulnHunter": {
+      "clone": "full",
+      "env": {
+        "VULNHUNT_SKILLS_DIR": ".installed-skills",
+        "PIP_INDEX_URL": "https://mirrors.aliyun.com/pypi/simple/",
+        "PIP_DISABLE_PIP_VERSION_CHECK": "1"
+      },
+      "install": ["install.cmd"],
+      "smoke": [
+        "{PY} -c \"import pathlib; p=pathlib.Path('.installed-skills/vulnhunt/SKILL.md'); assert p.is_file(), p; print('vulnhunt skill staged at', p)\"",
+        "if exist .installed-skills\\vulnhunter-fix\\.venv\\Scripts\\python.exe (.installed-skills\\vulnhunter-fix\\.venv\\Scripts\\python.exe -c \"import jsonschema, graphify; print('vulnhunter-fix bundled venv import ok')\") else (echo vulnhunter-fix venv not present on this branch)"
+      ],
+      "result": "2026-12-27 deploy.py 统一部署/冒烟 rc=0；逐项结构化返回码与尾部输出见 reports/status.json",
+      "note": "通过 VULNHUNT_SKILLS_DIR 把官方安装目标限制在 vendor 仓库内 .installed-skills，不写入全局 Agent skills；真实 PoC/修复需模型和隔离环境"
+    },
+    "GH05TCREW/pentestagent": {
+      "clone": "full",
+      "env": {
+        "UV_CACHE_DIR": "E:\\uvcache",
+        "UV_INDEX_URL": "https://mirrors.aliyun.com/pypi/simple/",
+        "UV_LINK_MODE": "copy"
+      },
+      "install": [
+        "uv venv -p 3.12 .venv",
+        "uv pip install --python .venv\\Scripts\\python.exe -e ."
+      ],
+      "smoke": [
+        "{PY} -c \"import pentestagent; print('pentestagent import ok')\"",
+        ".venv\\Scripts\\pentestagent.exe --help"
+      ],
+      "result": "2026-12-27 deploy.py 统一部署/冒烟 rc=0；逐项结构化返回码与尾部输出见 reports/status.json",
+      "note": "仅验证 Windows 原生核心/Typer CLI；Docker/Kali profile、浏览器/终端工具和自动渗透未配置，需单独许可"
+    },
+    "cyberark/FuzzyAI": {
+      "clone": "full",
+      "env": {
+        "UV_CACHE_DIR": "E:\\uvcache",
+        "UV_INDEX_URL": "https://mirrors.aliyun.com/pypi/simple/",
+        "UV_LINK_MODE": "copy"
+      },
+      "install": [
+        "uv venv -p 3.11 .venv",
+        "uv pip install --python .venv\\Scripts\\python.exe -e ."
+      ],
+      "smoke": [
+        ".venv\\Scripts\\fuzzyai.exe --help"
+      ],
+      "result": "2026-12-27 deploy.py 统一部署/冒烟 rc=0；逐项结构化返回码与尾部输出见 reports/status.json",
+      "note": "上游钉 torch==2.2.2/numpy==1.26.4，因此使用 Python 3.11；真实 Fuzzing 需要授权模型端点、API Key 或本地 Ollama"
+    },
+    "GitHubSecurityLab/seclab-taskflow-agent": {
+      "clone": "full",
+      "env": {
+        "UV_CACHE_DIR": "E:\\uvcache",
+        "UV_INDEX_URL": "https://mirrors.aliyun.com/pypi/simple/",
+        "UV_LINK_MODE": "copy"
+      },
+      "install": [
+        "uv venv -p 3.12 .venv",
+        "uv pip install --python .venv\\Scripts\\python.exe -e ."
+      ],
+      "smoke": [
+        ".venv\\Scripts\\seclab-taskflow-agent.exe --help"
+      ],
+      "result": "2026-12-27 deploy.py 统一部署/冒烟 rc=0；逐项结构化返回码与尾部输出见 reports/status.json",
+      "note": "YAML 任务流 Agent 框架；真实 GitHub Security Lab 工作流需 Copilot SDK/授权或模型凭据，示例任务流见 GitHubSecurityLab/seclab-taskflows"
     }
   }
 }

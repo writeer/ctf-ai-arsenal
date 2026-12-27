@@ -15,12 +15,14 @@
     - 结果写入 reports/status.json。
 """
 import argparse
+import hashlib
 import json
 import os
 import shutil
 import subprocess
 import sys
 import time
+import urllib.request
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 VENDOR = os.path.join(ROOT, "vendor")
@@ -69,6 +71,9 @@ def do_clone(entry, step):
     url = "https://github.com/%s.git" % repo_key(entry)
     mode = (step or {}).get("clone", "full")
     os.makedirs(VENDOR, exist_ok=True)
+    if mode == "none":
+        os.makedirs(d, exist_ok=True)
+        return {"skipped": "package/artifact-only project; no source clone"}
     if mode == "npm":
         os.makedirs(d, exist_ok=True)
         with open(os.path.join(d, "package.json"), "w") as f:
@@ -83,11 +88,46 @@ def do_clone(entry, step):
     return run("git clone --depth 1 %s \"%s\"" % (url, d), cwd=VENDOR)
 
 
-def do_install(entry, step):
+def download_artifacts(entry, step):
     d = repo_dir(entry["owner"], entry["name"])
     outs = []
+    for art in (step or {}).get("artifacts", []):
+        url = art["url"]
+        rel = art.get("path") or os.path.basename(url.split("?", 1)[0])
+        path = os.path.join(d, *rel.replace("/", os.sep).split(os.sep))
+        os.makedirs(os.path.dirname(path), exist_ok=True)
+        if os.path.exists(path) and (not art.get("size") or os.path.getsize(path) == art["size"]):
+            outs.append({"cmd": "artifact exists: %s" % rel, "rc": 0,
+                         "sec": 0, "tail": path})
+            continue
+        t0 = time.time()
+        try:
+            req = urllib.request.Request(url, headers={"User-Agent": "ctf-ai-arsenal"})
+            with urllib.request.urlopen(req, timeout=180) as resp, open(path, "wb") as f:
+                shutil.copyfileobj(resp, f)
+            if art.get("sha256"):
+                h = hashlib.sha256()
+                with open(path, "rb") as f:
+                    for chunk in iter(lambda: f.read(1024 * 1024), b""):
+                        h.update(chunk)
+                if h.hexdigest().lower() != art["sha256"].lower():
+                    raise IOError("sha256 mismatch: got %s" % h.hexdigest())
+            outs.append({"cmd": "download %s" % url, "rc": 0,
+                         "sec": round(time.time() - t0, 1),
+                         "tail": "%s bytes -> %s" % (os.path.getsize(path), path)})
+        except Exception as exc:
+            outs.append({"cmd": "download %s" % url, "rc": 1,
+                         "sec": round(time.time() - t0, 1), "tail": repr(exc)})
+            break
+    return outs
+
+
+def do_install(entry, step):
+    d = repo_dir(entry["owner"], entry["name"])
+    outs = download_artifacts(entry, step)
+    env_extra = (step or {}).get("env")
     for cmd in (step or {}).get("install", []):
-        r = run(cmd, cwd=d)
+        r = run(cmd, cwd=d, env_extra=env_extra)
         outs.append(r)
         if r["rc"] != 0:
             break
@@ -97,9 +137,10 @@ def do_install(entry, step):
 def do_test(entry, step):
     d = repo_dir(entry["owner"], entry["name"])
     py = venv_python(d)
+    env_extra = (step or {}).get("env")
     outs = []
     for cmd in (step or {}).get("smoke", []):
-        r = run(cmd.replace("{PY}", '"%s"' % py), cwd=d)
+        r = run(cmd.replace("{PY}", '"%s"' % py), cwd=d, env_extra=env_extra)
         outs.append(r)
     return outs
 

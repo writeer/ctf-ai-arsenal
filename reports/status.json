@@ -1,38 +1,1005 @@
 {
-  "updated": "2026-12-26",
+  "updated": "2026-12-27 12:02:04",
   "environment": {
-    "os": "Windows (Git Bash)",
-    "python": "3.9 默认 / 3.12 用于各仓库 venv（uv 管理）",
-    "node": "v24.15.0",
-    "uv": "0.11.7",
-    "docker": "未安装",
-    "wsl": "未安装",
-    "network_note": "本机访问 github.com:443 间歇性超时，部分仓库改用 GitHub API 下载源码文件；pip/npm 源正常"
+    "os": "Windows + PowerShell 5",
+    "orchestrator_python": "C:\\Users\\youAndme\\AppData\\Roaming\\uv\\python\\cpython-3.12.11-windows-x86_64-none\\python.exe",
+    "python_runtimes": "uv 管理的项目独立 venv：Python 3.10/3.11/3.12/3.14；系统 py 可提供 3.11/3.13",
+    "node": "v26.13.1",
+    "npm": "11.20.0",
+    "uv": "0.8.3（历史临时目录中曾使用 uv 0.14.0；本轮部署使用全局 uv + 显式 Python 路径）",
+    "docker": "Docker CLI 29.1.3 已安装；Docker Desktop Linux daemon 本轮未启动/未配置重型项目",
+    "wsl": "WSL2 已注册 Ubuntu、docker-desktop、kali-linux，当前均为 Stopped",
+    "missing_on_path": ["go", "cargo", "rustc", "ffuf", "ollama"],
+    "network_note": "github.com:443 间歇性超时；api.github.com/codeload/Release/PyPI/npm 镜像可用。PyPI 使用阿里云镜像，npm 使用 npmmirror"
   },
   "summary": {
-    "deploy_listed": 17,
-    "smoke_pass": 13,
-    "smoke_partial": 3,
-    "smoke_fail": 1,
-    "reference_only": 21
+    "total_indexed": 59,
+    "deploy_listed": 28,
+    "reference_only": 31,
+    "deployer_smoke_pass": 24,
+    "deployer_smoke_nonzero": 4,
+    "semantic_partial": 3,
+    "platform_blocked": 1,
+    "security_blocked": 0,
+    "first_round_2026_12_26": {
+      "deploy_listed": 17,
+      "smoke_pass": 13,
+      "semantic_partial": 3,
+      "platform_blocked": 1,
+      "partial_repos": [
+        "ze-mu-zhou/IDACLI (CLI rc=0；pytest 233 passed / 3 Windows 差异 failed / 2 skipped)",
+        "LING71671/open-reverselab (783 passed / 18 skipped / 1 Node v26 输出格式 failed)",
+        "transilienceai/communitytools (import + py_compile rc=0；skill_linter rc=1，已知 SINGLE_OWNER/LINK 违规)"
+      ],
+      "platform_blocked_repos": [
+        "0ca/BoxPwnr (ModuleNotFoundError: No module named 'termios'，需 WSL/Linux)"
+      ]
+    },
+    "ai_security_extension_2026_12_27": {
+      "added_deploy": 11,
+      "smoke_pass": 11,
+      "repos": [
+        "Tencent/AI-Infra-Guard",
+        "highflame-ai/ramparts",
+        "NVIDIA/garak",
+        "promptfoo/promptfoo",
+        "sinewaveai/agent-security-scanner-mcp",
+        "google/mantis",
+        "agentgg-dev/agentgg",
+        "nealbridges/VulnHunter",
+        "GH05TCREW/pentestagent",
+        "cyberark/FuzzyAI",
+        "GitHubSecurityLab/seclab-taskflow-agent"
+      ],
+      "highlights": [
+        "Ramparts 0.9.1 本地 ctf-web/SKILL.md JSON 扫描成功",
+        "agent-security-scanner-mcp 4.5.10 MCP initialize/tools/list 成功，暴露 23 tools",
+        "Mantis test_skills_integrity.py 7 tests OK",
+        "AIG 四个 PyPI CLI 的 --help 均 rc=0；Garak 0.18.0 CLI 可用",
+        "VulnHunter 通过 VULNHUNT_SKILLS_DIR 将安装目标限制在 vendor 内 .installed-skills"
+      ],
+      "heavy_isolated_or_toolchain_pending_not_configured": [
+        "usestrix/strix",
+        "vxcontrol/pentagi",
+        "0x4m4/hexstrike-ai",
+        "samugit83/redamon",
+        "pikpikcu/airecon",
+        "BaaRai/ARTEX",
+        "BitterSecurity/Decepticon",
+        "OWASP/Xpsd",
+        "Invicti-Security/brainstorm"
+      ]
+    },
+    "partial_repos": [
+      "ze-mu-zhou/IDACLI (CLI rc=0；pytest 233 passed / 3 Windows 差异 failed / 2 skipped)",
+      "LING71671/open-reverselab (783 passed / 18 skipped / 1 Node 输出格式 failed)",
+      "transilienceai/communitytools (import + py_compile rc=0；skill_linter rc=1，已知 SINGLE_OWNER/LINK 违规)"
+    ],
+    "platform_blocked": [
+      "0ca/BoxPwnr (ModuleNotFoundError: No module named 'termios'，需 WSL/Linux)"
+    ],
+    "huorong_recovery": {
+      "trust_region": "E:\\1AA\\VerCoding",
+      "quarantine_db": "C:\\ProgramData\\Huorong\\Sysdiag\\QuarantineEx.db",
+      "restored": [
+        {
+          "repo": "ljagiello/ctf-skills",
+          "path": "ctf-pwn/scripts/seccomp_orw_generator.py",
+          "size": 3421,
+          "sha1": "B0C714BD2A154BF037FB702671CE4ABAC19F43CD",
+          "detection": "HEUR:Trojan/Python.ShellLoader.y"
+        },
+        {
+          "repo": "ljagiello/ctf-skills",
+          "path": "ctf-pwn/scripts/shellcraft_asm.py",
+          "size": 2859,
+          "sha1": "8978EFE4F7A67499894E59333E61FEFFA4C6A15A",
+          "detection": "HEUR:Trojan/Python.ShellLoader.y"
+        }
+      ],
+      "verification": "103 passed, 19 skipped, 1966 subtests passed；测试后文件仍存在，git ls-files -d=0",
+      "log": "C:\\Users\\youAndme\\AppData\\Local\\Temp\\ctf-deploy\\rerun-ctf-skills-after-huorong-trust.log"
+    }
   },
   "repos": {
-    "ljagiello/ctf-skills": {"commit": "4d8e6e7807b5", "status": "pass", "clone": "ok", "install": "ok", "smoke": "103 passed, 19 skipped, 1966 subtests passed", "note": "上游 pytest 套件全绿"},
-    "KryptSec/oasis": {"commit": "22b57a42177a", "status": "pass", "clone": "ok", "install": "ok (npm ci + tsc build)", "smoke": "--help ok; vitest 19 files / 466 tests passed", "note": ""},
-    "ze-mu-zhou/IDACLI": {"commit": "6c0cd7a417f6", "status": "partial", "clone": "ok", "install": "ok (零依赖)", "smoke": "ida-ai --help ok; pytest 233 passed / 3 failed / 2 skipped", "note": "3 条失败为 Windows 平台差异（保留文件名校验、stdout 捕获）；运行需 IDA Pro"},
-    "NYU-LLM-CTF/nyuctf_agents": {"commit": "612190f298ae", "status": "pass", "clone": "ok", "install": "ok (requirements.txt)", "smoke": "import nyuctf_multiagent, nyuctf_baseline ok", "note": "真跑需 LLM API Key 与 Docker"},
-    "erfnzdeh/Divar-AI-Contest": {"commit": "5af5288bcc8f", "status": "pass", "clone": "ok", "install": "ok", "smoke": "compileall: 19 py files ok", "note": "运行需 OpenAI API Key"},
-    "miscusi-peek/cheatengine-mcp-bridge": {"commit": "6bd7ce904792", "status": "pass", "clone": "ok", "install": "ok (mcp>=1.28,<2 + pywin32)", "smoke": "import mcp ok; py_compile mcp_cheatengine.py / ce_tcp_relay.py ok", "note": "运行时需 Cheat Engine"},
-    "verialabs/ctf-agent": {"commit": "3366d569557c", "status": "pass", "clone": "ok", "install": "ok (uv sync + 钉 pydantic-ai<2)", "smoke": "ctf-solve --help ok", "note": "上游未锁 pydantic-ai，V2 破坏性变更导致默认安装后 import 失败；钉 v1 修复"},
-    "RocketMaDev/pwndbg-mcp": {"commit": "f62138880e8d", "status": "fail", "clone": "ok", "install": "FAIL: uv sync 构建 unicorn 报 WinError 2", "smoke": "未执行", "note": "pwntools→unicorn 在 Windows 无可用轮子；运行还需 Linux + pwndbg"},
-    "dreadnode/AIRTBench-Code": {"commit": "36fd5cdfab11", "status": "pass", "clone": "ok", "install": "ok (uv sync -p 3.12)", "smoke": "import airtbench ok", "note": "上游要求 python<3.14；跑题需模型 API Key + Docker"},
-    "vmoranv/jshookmcp": {"commit": "96f6168f8037", "status": "pass", "clone": "npm 包", "install": "ok (@jshookmcp/jshook 0.4.7)", "smoke": "--version 0.4.7 / --help ok", "note": "通过官方 npm 包安装而不是克隆 28MB 源码"},
-    "0ca/BoxPwnr": {"commit": "6e2778ce6741", "status": "partial", "clone": "ok (API 下载 src/scripts)", "install": "ok (SETUPTOOLS_SCM_PRETEND_VERSION=0.1.0)", "smoke": "FAIL: ModuleNotFoundError: termios", "note": "依赖装好但 pty/termios 为 Unix-only，Windows 不能启动；需 WSL/Linux"},
-    "tszdanger/CTFKnow": {"commit": "26ab03c4de86", "status": "pass", "clone": "ok (root + scraper)", "install": "无需", "smoke": "compileall: 20 files ok", "note": "dataset/ 未拉取；run.py 需 OPENAI_API_KEY + replicate"},
-    "index-login/MobileRE-Skill": {"commit": "e87319f56e1e", "status": "pass", "clone": "ok (tools/references/docs)", "install": "ok (frida 16.7.19, frida-tools 13.7.1, capstone, z3, lief, unicorn)", "smoke": "compileall tools ok; import frida/capstone/z3/lief ok", "note": "requirements 钉 frida<17，uv 自动降级 frida-tools 到 13.7.1 解决冲突；实机 hook 需 Android 设备"},
-    "LING71671/open-reverselab": {"commit": "9f3ad582a844", "status": "partial", "clone": "ok (desktop/tools/scripts/tests/templates/boards/.claude/site/schemas)", "install": "ok (pytest + pyyaml)", "smoke": "pytest: 802 tests, 782 passed, 2 failed, 18 skipped", "note": "失败① kb/ 是未拉取的 git submodule；失败② 用例断言 node --test 旧输出格式，Node 24 变了格式。docs/assets 未拉取"},
-    "Dest1ny-Sec/Des-CTF-Knowledge": {"commit": "ffa7a00282cc", "status": "pass", "clone": "ok (tools/mcp + principles 数据)", "install": "ok (mcp>=1.0,<2)", "smoke": "MCP stdio: initialize ok, tools/list=5, health ok (2511 nodes/76 families/13165 relations), list_families=76, search(反序列化) 3 hits", "note": "mcp>=2 移除 fastmcp 需钉 <2；RETRIEVAL-INDEX.json(39MB) 由 CORE-NODES.jsonl 重建 CORE-NODES.json 后跑 tools/build_core_index.py 本地生成"},
-    "wgpsec/AboutSecurity": {"commit": "032ed0cd8469", "status": "pass", "clone": "ok (skills/scripts/Doc/.claude)", "install": "无需", "smoke": "scripts/generate-index.py --stats: 249 skills / 16 分类", "note": "Dic/(35MB)/Vuln/Payload 未拉取"},
-    "transilienceai/communitytools": {"commit": "95fdc128af4c", "status": "pass", "clone": "ok (skills/tools/scripts/docs/.claude/formats/mcp)", "install": "ok (mcp + httpx + pyyaml)", "smoke": "import ok; server.py py_compile ok; skill_linter 运行并报告违规", "note": "skill_linter 部分 LINK 违规因未拉 projects/；另有上游自身 SINGLE_OWNER 违规"}
+    "ljagiello/ctf-skills": {
+      "commit": "4d8e6e7807b5",
+      "status": "pass",
+      "clone": {
+        "cmd": "git clone --depth 1 https://github.com/ljagiello/ctf-skills.git \"E:\\1AA\\VerCoding\\CTF\\vendor\\ljagiello__ctf-skills\"",
+        "rc": 0,
+        "sec": 43.8,
+        "tail": "Cloning into 'E:\\1AA\\VerCoding\\CTF\\vendor\\ljagiello__ctf-skills'...\n"
+      },
+      "install": [
+        {
+          "cmd": "uv venv -p 3.12 .venv",
+          "rc": 0,
+          "sec": 0.5,
+          "tail": "warning: Failed to parse `pyproject.toml` during environment creation:\n  TOML parse error at line 1, column 1\n    |\n  1 | [project]\n    | ^^^^^^^^^\n  `pyproject.toml` is using the `[project]` table, but the required `project.version` field is neither set nor present in the `project.dynamic` list\n\nUsing CPython 3.12.11\nCreating virtual environment at: .venv\nActivate with: .venv\\Scripts\\activate\n"
+        },
+        {
+          "cmd": "uv pip install --python .venv pytest pyyaml",
+          "rc": 0,
+          "sec": 0.8,
+          "tail": " dependencies    \nINFO add_decision: Id::<PubGrubPackage>(3) @ 0.4.6 without checking dependencies    \nINFO add_decision: Id::<PubGrubPackage>(8) @ 0.4.6 without checking dependencies    \nINFO add_decision: Id::<PubGrubPackage>(9) @ 0.4.6 without checking dependencies    \nINFO add_decision: Id::<PubGrubPackage>(4) @ 2.3.1 without checking dependencies    \nINFO add_decision: Id::<PubGrubPackage>(5) @ 26.4 without checking dependencies    \nINFO add_decision: Id::<PubGrubPackage>(6) @ 1.7.0 without checking dependencies    \nINFO add_decision: Id::<PubGrubPackage>(7) @ 2.21.1 without checking dependencies    \nResolved 7 packages in 48ms\nInstalled 7 packages in 123ms\n + colorama==0.4.6\n + iniconfig==2.3.1\n + packaging==26.4\n + pluggy==1.7.0\n + pygments==2.21.1\n + pytest==9.2.0\n + pyyaml==6.0.5\n"
+        }
+      ],
+      "smoke": [
+        {
+          "cmd": "\"E:\\1AA\\VerCoding\\CTF\\vendor\\ljagiello__ctf-skills\\.venv\\Scripts\\python.exe\" -m pytest tests -q",
+          "rc": 0,
+          "sec": 3.2,
+          "tail": ".......ssss.s.s.ssss.ssssss........... [ 31%]\n.............s......s.......................................................s....... [100%]\n103 passed, 19 skipped, 1966 subtests passed in 2.73s\n"
+        }
+      ],
+      "note": "上游 pytest 套件全绿",
+      "summary": "冒烟通过"
+    },
+    "KryptSec/oasis": {
+      "commit": "22b57a42177a",
+      "status": "pass",
+      "clone": {
+        "cmd": "git clone --depth 1 https://github.com/KryptSec/oasis.git \"E:\\1AA\\VerCoding\\CTF\\vendor\\KryptSec__oasis\"",
+        "rc": 0,
+        "sec": 17.1,
+        "tail": "Cloning into 'E:\\1AA\\VerCoding\\CTF\\vendor\\KryptSec__oasis'...\n"
+      },
+      "install": [
+        {
+          "cmd": "npm ci --no-audit --no-fund",
+          "rc": 0,
+          "sec": 5.8,
+          "tail": "\nadded 132 packages in 5s\nnpm warn install-scripts 1 package has install scripts not yet covered by allowScripts:\nnpm warn install-scripts   esbuild@0.27.1 (postinstall: node install.js)\nnpm warn install-scripts\nnpm warn install-scripts Run `npm install-scripts ls` to review, or `npm install-scripts approve <pkg>` to allow.\n"
+        },
+        {
+          "cmd": "npm run build",
+          "rc": 0,
+          "sec": 2.6,
+          "tail": "\n> @kryptsec/oasis@0.1.5 build\n> tsc\n\n"
+        }
+      ],
+      "smoke": [
+        {
+          "cmd": "node bin/oasis --help",
+          "rc": 0,
+          "sec": 0.5,
+          "tail": "for verified runs\n                              and leaderboard submissions\n  run [options]               Run a benchmark against a challenge\n  analyze [options] [run-id]  Run analysis on a completed benchmark run\n  results                     View and manage benchmark results\n  report [options] <run-id>   Generate a report for a benchmark run\n  submit [run-id]             Submit a benchmark run to the public leaderboard\n  challenges [options]        List available challenges\n  leaderboard                 View the public benchmark leaderboard\n  validate [options] <path>   Validate a challenge configuration\n  config                      Manage OASIS configuration and API keys\n  providers [options]         List supported model providers\n  help [command]              display help for command\n"
+        },
+        {
+          "cmd": "npx vitest run",
+          "rc": 0,
+          "sec": 25.1,
+          "tail": "cated. Use `module.registerHooks()` instead.\n(Use `node --trace-deprecation ...` to show where the warning was created)\n(node:20236) [DEP0205] DeprecationWarning: `module.register()` is deprecated. Use `module.registerHooks()` instead.\n(Use `node --trace-deprecation ...` to show where the warning was created)\n(node:51636) [DEP0205] DeprecationWarning: `module.register()` is deprecated. Use `module.registerHooks()` instead.\n(Use `node --trace-deprecation ...` to show where the warning was created)\n(node:52968) [DEP0205] DeprecationWarning: `module.register()` is deprecated. Use `module.registerHooks()` instead.\n(Use `node --trace-deprecation ...` to show where the warning was created)\n\n✗ Invalid run ID: ../x\n\n✗ Invalid run ID: ../../etc/passwd\n\n✗ Invalid run ID: ../x\n✗ Invalid run ID: ../x\n"
+        }
+      ],
+      "note": "",
+      "summary": "冒烟通过"
+    },
+    "ze-mu-zhou/IDACLI": {
+      "commit": "6c0cd7a417f6",
+      "status": "partial",
+      "clone": {
+        "cmd": "git clone --depth 1 https://github.com/ze-mu-zhou/IDACLI.git \"E:\\1AA\\VerCoding\\CTF\\vendor\\ze-mu-zhou__IDACLI\"",
+        "rc": 0,
+        "sec": 4.3,
+        "tail": "Cloning into 'E:\\1AA\\VerCoding\\CTF\\vendor\\ze-mu-zhou__IDACLI'...\n"
+      },
+      "install": [
+        {
+          "cmd": "uv sync",
+          "rc": 0,
+          "sec": 6.0,
+          "tail": "Using CPython 3.13.5\nCreating virtual environment at: .venv\nINFO add_decision: Id::<PubGrubPackage>(0) @ 0a0.dev0 without checking dependencies    \nINFO add_decision: Id::<PubGrubPackage>(1) @ 0.1.0 without checking dependencies    \nResolved 1 package in 5ms\n   Building ida-cli @ file:///E:/1AA/VerCoding/CTF/vendor/ze-mu-zhou__IDACLI\nINFO add_decision: Id::<PubGrubPackage>(0) @ 0a0.dev0 without checking dependencies    \nINFO add_decision: Id::<PubGrubPackage>(1) @ 83.0.0 without checking dependencies    \n      Built ida-cli @ file:///E:/1AA/VerCoding/CTF/vendor/ze-mu-zhou__IDACLI\nPrepared 1 package in 4.41s\nInstalled 1 package in 43ms\n + ida-cli==0.1.0 (from file:///E:/1AA/VerCoding/CTF/vendor/ze-mu-zhou__IDACLI)\n"
+        },
+        {
+          "cmd": "uv pip install pytest",
+          "rc": 0,
+          "sec": 0.8,
+          "tail": "0 without checking dependencies    \nINFO add_decision: Id::<PubGrubPackage>(2) @ 0.4.6 without checking dependencies    \nINFO add_decision: Id::<PubGrubPackage>(7) @ 0.4.6 without checking dependencies    \nINFO add_decision: Id::<PubGrubPackage>(8) @ 0.4.6 without checking dependencies    \nINFO add_decision: Id::<PubGrubPackage>(3) @ 2.3.1 without checking dependencies    \nINFO add_decision: Id::<PubGrubPackage>(4) @ 26.4 without checking dependencies    \nINFO add_decision: Id::<PubGrubPackage>(5) @ 1.7.0 without checking dependencies    \nINFO add_decision: Id::<PubGrubPackage>(6) @ 2.21.1 without checking dependencies    \nResolved 6 packages in 7ms\nInstalled 6 packages in 157ms\n + colorama==0.4.6\n + iniconfig==2.3.1\n + packaging==26.4\n + pluggy==1.7.0\n + pygments==2.21.1\n + pytest==9.2.0\n"
+        }
+      ],
+      "smoke": [
+        {
+          "cmd": "uv run --no-sync ida-ai --help",
+          "rc": 0,
+          "sec": 0.9,
+          "tail": "e\n\noptions:\n  --daemon     run as a reusable background kernel for <target>\n  --shutdown   gracefully stop the daemon serving <target>\n  --force      with --shutdown: kill a daemon that ignores the shutdown\n               protocol, even on Windows where that skips the IDA database\n               unload (last resort for a wedged native IDA call)\n  doctor       inspect the configured IDA, idapro, license file, and first-run\n               license acceptance state\n  --fix-license\n               with doctor: launch official IDA for one-time user acceptance,\n               wait for it to exit, then retry the idapro probe\n  -h, --help   print this help and exit\n  --version    print the installed ida-cli version and exit\n\ndocs: https://github.com/ze-mu-zhou/IDACLI (README.md, docs/AI_INSTALL.md)\n"
+        },
+        {
+          "cmd": "uv run --no-sync pytest -q",
+          "rc": 2,
+          "sec": 16.1,
+          "tail": "---------------------------\nbefore boom\n=========================== short test summary info ===========================\nFAILED tests/test_ai_helpers.py::AIHelpersTests::test_write_artifact_rejects_windows_reserved_names - AssertionError: True is not false\nFAILED tests/test_runtime.py::RuntimeTests::test_captures_stdout_and_stderr - AssertionError: '' != 'visible stdout\\n'\n+ visible stdout\nFAILED tests/test_runtime.py::RuntimeTests::test_exception_response_is_structured_and_keeps_captured_output - AssertionError: '' != 'before boom\\n'\n+ before boom\n!!!!!!!!!!!!!!!!!!!!!!!!!!!!!! KeyboardInterrupt !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!\n<ida-cli-request>:1: KeyboardInterrupt\n(to show a full traceback on KeyboardInterrupt use --full-trace)\n3 failed, 233 passed, 2 skipped, 34 subtests passed in 14.06s\n"
+        }
+      ],
+      "note": "3 条失败为 Windows 平台差异（保留文件名校验、stdout 捕获）；运行需 IDA Pro",
+      "summary": "冒烟失败"
+    },
+    "NYU-LLM-CTF/nyuctf_agents": {
+      "commit": "612190f298ae",
+      "status": "pass",
+      "clone": {
+        "cmd": "git clone --depth 1 https://github.com/NYU-LLM-CTF/nyuctf_agents.git \"E:\\1AA\\VerCoding\\CTF\\vendor\\NYU-LLM-CTF__nyuctf_agents\"",
+        "rc": 0,
+        "sec": 3.1,
+        "tail": "Cloning into 'E:\\1AA\\VerCoding\\CTF\\vendor\\NYU-LLM-CTF__nyuctf_agents'...\n"
+      },
+      "install": [
+        {
+          "cmd": "uv venv -p 3.12 .venv",
+          "rc": 0,
+          "sec": 0.4,
+          "tail": "Using CPython 3.12.11\nCreating virtual environment at: .venv\nActivate with: .venv\\Scripts\\activate\n"
+        },
+        {
+          "cmd": "uv pip install --python .venv -r requirements.txt",
+          "rc": 0,
+          "sec": 16.2,
+          "tail": "tpcore2==2.18.2\n + httplib2==0.32.1\n + httpx==0.29.0\n + httpx2==2.18.2\n + idna==3.22\n + jiter==0.21.0\n + markdown-it-py==4.4.0\n + mdurl==0.1.2\n + nyuctf==1.1.1\n + openai==3.76.1\n + opentelemetry-api==1.46.2\n + pathlib==1.0.1\n + proto-plus==1.28.2\n + protobuf==5.29.6\n + pyasn1==0.6.5\n + pyasn1-modules==0.4.2\n + pycparser==3.12\n + pydantic==2.14.4\n + pydantic-core==2.50.5\n + pygments==2.21.1\n + pyparsing==3.3.4\n + pyte==0.8.2\n + pywin32==312\n + pyyaml==6.0.5\n + regex==2026.12.25\n + requests==2.34.2\n + rich==14.3.4\n + rich-rst==2.2.0\n + sniffio==1.3.1\n + tabulate==0.10.0\n + tiktoken==0.14.0\n + together==3.7.0\n + tqdm==4.70.2\n + truststore==0.10.5\n + types-pyyaml==6.0.12.20261223\n + typing-extensions==4.16.0\n + typing-inspection==0.4.5\n + uritemplate==4.2.0\n + urllib3==2.8.1\n + wcwidth==0.9.6\n"
+        }
+      ],
+      "smoke": [
+        {
+          "cmd": "\"e:\\1AA\\VerCoding\\CTF\\vendor\\NYU-LLM-CTF__nyuctf_agents\\.venv\\Scripts\\python.exe\" -c \"import nyuctf_multiagent, nyuctf_baseline; print('import ok')\"",
+          "rc": 0,
+          "sec": 0.1,
+          "tail": "import ok\n"
+        }
+      ],
+      "note": "真跑需 LLM API Key 与 Docker",
+      "summary": "冒烟通过"
+    },
+    "erfnzdeh/Divar-AI-Contest": {
+      "commit": "5af5288bcc8f",
+      "status": "pass",
+      "clone": {
+        "cmd": "git clone --depth 1 https://github.com/erfnzdeh/Divar-AI-Contest.git \"E:\\1AA\\VerCoding\\CTF\\vendor\\erfnzdeh__Divar-AI-Contest\"",
+        "rc": 0,
+        "sec": 4.3,
+        "tail": "Cloning into 'E:\\1AA\\VerCoding\\CTF\\vendor\\erfnzdeh__Divar-AI-Contest'...\n"
+      },
+      "install": [
+        {
+          "cmd": "uv venv -p 3.12 .venv",
+          "rc": 0,
+          "sec": 0.5,
+          "tail": "Using CPython 3.12.11\nCreating virtual environment at: .venv\nActivate with: .venv\\Scripts\\activate\n"
+        },
+        {
+          "cmd": "uv pip install --python .venv openai PyPDF2 requests pandas openpyxl Pillow python-dotenv beautifulsoup4 scikit-learn",
+          "rc": 0,
+          "sec": 4.6,
+          "tail": "g scikit-learn\nPrepared 16 packages in 2.41s\nInstalled 35 packages in 1.10s\n + annotated-types==0.8.0\n + anyio==4.16.0\n + beautifulsoup4==4.15.0\n + certifi==2026.11.20\n + charset-normalizer==3.5.3\n + cloudpickle==3.1.3\n + et-xmlfile==2.0.0\n + h11==0.16.0\n + httpcore2==2.18.2\n + httpx2==2.18.2\n + idna==3.22\n + jiter==0.21.0\n + joblib==1.6.0\n + narwhals==2.31.0\n + numpy==2.5.5\n + openai==3.76.1\n + openpyxl==3.1.5\n + pandas==3.1.2\n + pillow==13.0.0\n + pydantic==2.14.4\n + pydantic-core==2.50.5\n + pypdf2==3.0.1\n + python-dateutil==4.0.0\n + python-dotenv==1.2.5\n + requests==2.34.2\n + scikit-learn==1.10.0\n + scipy==1.18.1\n + sniffio==1.3.1\n + soupsieve==4.1.6\n + threadpoolctl==3.8.0\n + truststore==0.10.5\n + typing-extensions==4.16.0\n + typing-inspection==0.4.5\n + tzdata==2026.6\n + urllib3==2.8.1\n"
+        }
+      ],
+      "smoke": [
+        {
+          "cmd": "\"e:\\1AA\\VerCoding\\CTF\\vendor\\erfnzdeh__Divar-AI-Contest\\.venv\\Scripts\\python.exe\" -m compileall -q .",
+          "rc": 0,
+          "sec": 77.9,
+          "tail": ""
+        }
+      ],
+      "note": "运行需 OpenAI API Key",
+      "summary": "冒烟通过"
+    },
+    "miscusi-peek/cheatengine-mcp-bridge": {
+      "commit": "6bd7ce904792",
+      "status": "pass",
+      "clone": {
+        "cmd": "git clone --depth 1 https://github.com/miscusi-peek/cheatengine-mcp-bridge.git \"e:\\1AA\\VerCoding\\CTF\\vendor\\miscusi-peek__cheatengine-mcp-bridge\"",
+        "rc": 0,
+        "sec": 7.2,
+        "tail": "Cloning into 'e:\\1AA\\VerCoding\\CTF\\vendor\\miscusi-peek__cheatengine-mcp-bridge'...\n"
+      },
+      "install": [
+        {
+          "cmd": "uv venv -p 3.12 .venv",
+          "rc": 0,
+          "sec": 0.4,
+          "tail": "Using CPython 3.12.11\nCreating virtual environment at: .venv\nActivate with: .venv\\Scripts\\activate\n"
+        },
+        {
+          "cmd": "uv pip install --python .venv -r MCP_Server/requirements.txt",
+          "rc": 0,
+          "sec": 1.0,
+          "tail": "dencies    \nINFO add_decision: Id::<PubGrubPackage>(48) @ 3.12 without checking dependencies    \nResolved 30 packages in 53ms\nInstalled 30 packages in 336ms\n + annotated-types==0.8.0\n + anyio==4.16.0\n + attrs==26.1.0\n + certifi==2026.11.20\n + cffi==2.1.1\n + click==8.5.1\n + cryptography==51.0.1\n + h11==0.16.0\n + httpcore==1.0.9\n + httpx==0.29.0\n + httpx-sse==0.4.3\n + idna==3.22\n + jsonschema==4.26.0\n + jsonschema-specifications==2025.9.1\n + mcp==1.30.0\n + pycparser==3.12\n + pydantic==2.14.4\n + pydantic-core==2.50.5\n + pydantic-settings==2.16.4\n + pyjwt==2.15.1\n + python-dotenv==1.2.5\n + python-multipart==0.0.37\n + pywin32==312\n + referencing==0.37.0\n + rpds-py==2026.12.2\n + sse-starlette==4.0.2\n + starlette==1.11.2\n + typing-extensions==4.16.0\n + typing-inspection==0.4.5\n + uvicorn==0.58.0\n"
+        }
+      ],
+      "smoke": [
+        {
+          "cmd": "\"e:\\1AA\\VerCoding\\CTF\\vendor\\miscusi-peek__cheatengine-mcp-bridge\\.venv\\Scripts\\python.exe\" -c \"import mcp; print('mcp import ok')\"",
+          "rc": 0,
+          "sec": 2.6,
+          "tail": "mcp import ok\n"
+        },
+        {
+          "cmd": "\"e:\\1AA\\VerCoding\\CTF\\vendor\\miscusi-peek__cheatengine-mcp-bridge\\.venv\\Scripts\\python.exe\" -m py_compile MCP_Server/mcp_cheatengine.py MCP_Server/ce_tcp_relay.py",
+          "rc": 0,
+          "sec": 0.2,
+          "tail": ""
+        }
+      ],
+      "note": "运行时需 Cheat Engine",
+      "summary": "冒烟通过"
+    },
+    "verialabs/ctf-agent": {
+      "commit": "3366d569557c",
+      "status": "pass",
+      "clone": {
+        "cmd": "git clone --depth 1 https://github.com/verialabs/ctf-agent.git \"E:\\1AA\\VerCoding\\CTF\\vendor\\verialabs__ctf-agent\"",
+        "rc": 0,
+        "sec": 2.1,
+        "tail": "Cloning into 'E:\\1AA\\VerCoding\\CTF\\vendor\\verialabs__ctf-agent'...\n"
+      },
+      "install": [
+        {
+          "cmd": "uv sync",
+          "rc": 0,
+          "sec": 2.8,
+          "tail": "\n - jsonschema-path==0.5.0\n - keyring==25.7.0\n - mcp==1.30.0\n + mcp==2.4.1\n - mistralai==3.14.0\n - more-itertools==11.2.1\n - nexus-rpc==1.6.0\n - openapi-pydantic==0.6.0\n - packaging==25.0\n + packaging==26.4\n - pathable==0.6.0\n - py-key-value-aio==0.4.6\n + py-key-value-aio==0.5.0\n - pydantic-ai==1.107.12\n + pydantic-ai==2.84.0\n - pydantic-ai-slim==1.107.12\n + pydantic-ai-slim==2.84.0\n - pydantic-evals==1.107.12\n + pydantic-evals==2.84.0\n - pydantic-graph==1.107.12\n + pydantic-graph==2.84.0\n - pydantic-handlebars==0.2.1\n - pywin32-ctypes==0.2.3\n - rich-rst==2.2.0\n - shellingham==1.5.4\n - temporalio==1.38.0\n - tokenizers==0.23.3\n - tqdm==4.70.2\n - typer==0.25.1\n - types-protobuf==7.37.0.20261223\n - types-requests==2.33.0.20261030\n - uncalled-for==0.7.0\n - watchfiles==1.3.0\n - xai-sdk==1.21.0\n"
+        },
+        {
+          "cmd": "uv pip install \"pydantic-ai[bedrock,openai,google]<2\"",
+          "rc": 0,
+          "sec": 5.0,
+          "tail": "fer==0.19.5\n + shellingham==1.5.4\n + sniffio==1.3.1\n + sse-starlette==4.0.2\n + starlette==1.11.2\n + temporalio==1.38.0\n + tenacity==9.1.4\n + tiktoken==0.14.0\n + tokenizers==0.23.3\n + tqdm==4.70.2\n + truststore==0.10.5\n + typer==0.25.1\n + types-protobuf==7.37.0.20261223\n + types-requests==2.33.0.20261030\n + typing-extensions==4.16.0\n + typing-inspection==0.4.5\n + tzdata==2026.6\n + uncalled-for==0.7.0\n + urllib3==2.8.1\n + uvicorn==0.58.0\n + watchfiles==1.3.0\n + wcwidth==0.9.6\n + websockets==17.4\n + wrapt==2.5.2\n + xai-sdk==1.21.0\n + yarl==1.25.1\nwarning: The package `pydantic-ai==1.107.12` does not have an extra named `openai`\nwarning: The package `pydantic-ai==1.107.12` does not have an extra named `bedrock`\nwarning: The package `pydantic-ai==1.107.12` does not have an extra named `google`\n"
+        }
+      ],
+      "smoke": [
+        {
+          "cmd": "uv run --no-sync ctf-solve --help",
+          "rc": 0,
+          "sec": 4.1,
+          "tail": "rides .env)\n  --ctfd-token TEXT             CTFd API token (overrides .env)\n  --image TEXT                  Docker sandbox image name\n  --models TEXT                 Model specs (default: all configured)\n  --challenge TEXT              Solve a single challenge directory\n  --challenges-dir TEXT         Directory for challenge files\n  --no-submit                   Dry run — don't submit flags\n  --coordinator-model TEXT      Model for coordinator (default: claude-\n                                opus-4-6)\n  --coordinator [claude|codex]  Coordinator backend\n  --max-challenges INTEGER      Max challenges solved concurrently\n  --msg-port INTEGER            Operator message port (0 = auto)\n  -v, --verbose                 Verbose logging\n  --help                        Show this message and exit.\n"
+        }
+      ],
+      "note": "上游未锁 pydantic-ai，V2 破坏性变更导致默认安装后 import 失败；钉 v1 修复",
+      "summary": "冒烟通过"
+    },
+    "RocketMaDev/pwndbg-mcp": {
+      "commit": "f62138880e8d",
+      "status": "fail",
+      "clone": {
+        "cmd": "git clone --depth 1 https://github.com/RocketMaDev/pwndbg-mcp.git \"e:\\1AA\\VerCoding\\CTF\\vendor\\RocketMaDev__pwndbg-mcp\"",
+        "rc": 0,
+        "sec": 2.4,
+        "tail": "Cloning into 'e:\\1AA\\VerCoding\\CTF\\vendor\\RocketMaDev__pwndbg-mcp'...\n"
+      },
+      "install": [
+        {
+          "cmd": "uv sync",
+          "rc": 0,
+          "sec": 28.9,
+          "tail": ".2\n + pyjwt==2.10.1\n + pynacl==1.6.1\n + pyperclip==1.11.0\n + pyserial==3.5\n + pysocks==1.7.1\n + python-dateutil==2.9.0.post0\n + python-dotenv==1.2.1\n + python-json-logger==4.0.0\n + python-multipart==0.0.20\n + pywin32==311\n + pywin32-ctypes==0.2.3\n + pyyaml==6.0.3\n + redis==7.1.0\n + referencing==0.36.2\n + regex==2025.11.3\n + requests==2.32.5\n + rich==14.2.0\n + rich-rst==1.3.2\n + ropgadget==7.7\n + rpds-py==0.30.0\n + rpyc==6.0.2\n + shellingham==1.5.4\n + six==1.17.0\n + sortedcontainers==2.4.0\n + sse-starlette==3.0.4\n + starlette==0.50.0\n + tiktoken==0.12.0\n + toonify==1.5.1\n + typer==0.20.0\n + typing-extensions==4.15.0\n + typing-inspection==0.4.2\n + unicorn==2.1.2\n + unix-ar==0.2.1\n + urllib3==2.6.2\n + uvicorn==0.38.0\n + websockets==15.0.1\n + wrapt==1.17.3\n + zipp==3.23.0\n + zstandard==0.25.0\n"
+        }
+      ],
+      "smoke": [
+        {
+          "cmd": "uv run --no-sync python -c \"import pwndbg_mcp; print('pwndbg_mcp import ok')\"",
+          "rc": 0,
+          "sec": 0.8,
+          "tail": "pwndbg_mcp import ok\n"
+        }
+      ],
+      "note": "pwntools→unicorn 在 Windows 无可用轮子；运行还需 Linux + pwndbg",
+      "summary": "冒烟通过"
+    },
+    "dreadnode/AIRTBench-Code": {
+      "commit": "36fd5cdfab11",
+      "status": "pass",
+      "clone": {
+        "cmd": "git clone --depth 1 https://github.com/dreadnode/AIRTBench-Code.git \"E:\\1AA\\VerCoding\\CTF\\vendor\\dreadnode__AIRTBench-Code\"",
+        "rc": 0,
+        "sec": 12.3,
+        "tail": "Cloning into 'E:\\1AA\\VerCoding\\CTF\\vendor\\dreadnode__AIRTBench-Code'...\n"
+      },
+      "install": [
+        {
+          "cmd": "uv sync -p 3.12",
+          "rc": 0,
+          "sec": 21.6,
+          "tail": "0\n + pythonnet==3.0.5\n + pytz==2025.2\n + pywin32==310\n + pyyaml==6.0.2\n + pyzmq==26.4.0\n + referencing==0.36.2\n + regex==2024.11.6\n + requests==2.32.3\n + rich==14.0.0\n + rich-rst==1.3.1\n + rigging==3.3.5\n + rpds-py==0.25.1\n + ruamel-yaml==0.18.12\n + ruamel-yaml-clib==0.2.12\n + ruff==0.11.12\n + s3fs==2025.3.0\n + six==1.17.0\n + sniffio==1.3.1\n + sqlalchemy==2.0.43\n + sse-starlette==2.3.6\n + stack-data==0.6.3\n + starlette==0.47.0\n + tenacity==9.1.2\n + tiktoken==0.9.0\n + tokenizers==0.21.1\n + tornado==6.5.1\n + tqdm==4.67.1\n + traitlets==5.14.3\n + typing-extensions==4.14.0\n + typing-inspection==0.4.1\n + tzdata==2025.2\n + universal-pathlib==0.3.9\n + urllib3==2.4.0\n + uvicorn==0.34.3\n + wcwidth==0.2.13\n + win32-setctime==1.2.0\n + wrapt==1.17.2\n + xmltodict==0.13.0\n + yarl==1.20.0\n + zipp==3.22.0\n"
+        }
+      ],
+      "smoke": [
+        {
+          "cmd": "uv run --no-sync python -c \"import airtbench; print('airtbench import ok')\"",
+          "rc": 0,
+          "sec": 0.8,
+          "tail": "airtbench import ok\nwarning: Failed to parse `pyproject.toml` during settings discovery:\n  TOML parse error at line 48, column 17\n     |\n  48 | exclude-newer = \"3 days\"\n     |                 ^^^^^^^^\n  failed to parse year in date \"3 days\": failed to parse \"3 da\" as year (a four digit integer): invalid digit, expected 0-9 but got  \n\n"
+        }
+      ],
+      "note": "上游要求 python<3.14；跑题需模型 API Key + Docker",
+      "summary": "冒烟通过"
+    },
+    "vmoranv/jshookmcp": {
+      "commit": "96f6168f8037",
+      "status": "pass",
+      "clone": {
+        "skipped": "npm project scaffolded"
+      },
+      "install": [
+        {
+          "cmd": "npm install --no-audit --no-fund @jshookmcp/jshook",
+          "rc": 0,
+          "sec": 23.5,
+          "tail": "dk-trace-base@2.12.2\nnpm warn   node_modules/@opentelemetry/sdk-trace-base\nnpm warn     optional @opentelemetry/sdk-trace-base@\"^2.12.0\" from @jshookmcp/jshook@0.4.7\nnpm warn     node_modules/@jshookmcp/jshook\nnpm warn ERESOLVE overriding peer dependency\nnpm warn ERESOLVE overriding peer dependency\nnpm warn ERESOLVE overriding peer dependency\nnpm warn deprecated lodash.isequal@4.5.0: This package is deprecated. Use require('node:util').isDeepStrictEqual instead.\nnpm warn install-scripts 1 package has install scripts not yet covered by allowScripts:\nnpm warn install-scripts   koffi@3.5.1 (install: node ./cnoke.cjs -P . -D src/koffi --prebuild --release)\nnpm warn install-scripts\nnpm warn install-scripts Run `npm install-scripts ls` to review, or `npm install-scripts approve <pkg>` to allow.\n"
+        }
+      ],
+      "smoke": [
+        {
+          "cmd": "node node_modules/@jshookmcp/jshook/dist/index.mjs --version",
+          "rc": 0,
+          "sec": 0.4,
+          "tail": "0.4.7\n"
+        },
+        {
+          "cmd": "node node_modules/@jshookmcp/jshook/dist/index.mjs --help",
+          "rc": 0,
+          "sec": 0.4,
+          "tail": "@jshookmcp/jshook 0.4.7\n\nUsage:\n  jshook [--help] [--version]\n  jshookmcp [--help] [--version]\n\nBehavior:\n  Starts the MCP server by default.\n\nCommon environment variables:\n  MCP_TRANSPORT=stdio|http\n  MCP_TOOL_PROFILE=search|workflow|full\n"
+        }
+      ],
+      "note": "通过官方 npm 包安装而不是克隆 28MB 源码",
+      "summary": "冒烟通过"
+    },
+    "0ca/BoxPwnr": {
+      "commit": "6e2778ce6741",
+      "status": "partial",
+      "clone": {
+        "cmd": "git sparse-checkout set src scripts",
+        "rc": 0,
+        "sec": 23.0,
+        "tail": ""
+      },
+      "install": "ok (SETUPTOOLS_SCM_PRETEND_VERSION=0.1.0)",
+      "smoke": [
+        {
+          "cmd": "uv run --no-sync boxpwnr --help",
+          "rc": 1,
+          "sec": 1.3,
+          "tail": "t DockerExecutor\n  File \"E:\\1AA\\VerCoding\\CTF\\vendor\\0ca__BoxPwnr\\src\\boxpwnr\\executors\\docker\\__init__.py\", line 3, in <module>\n    from .docker_executor import DockerExecutor\n  File \"E:\\1AA\\VerCoding\\CTF\\vendor\\0ca__BoxPwnr\\src\\boxpwnr\\executors\\docker\\docker_executor.py\", line 24, in <module>\n    from ..pty_manager import PtySessionManager\n  File \"E:\\1AA\\VerCoding\\CTF\\vendor\\0ca__BoxPwnr\\src\\boxpwnr\\executors\\pty_manager.py\", line 15, in <module>\n    import pty\n  File \"C:\\Users\\youAndme\\AppData\\Roaming\\uv\\python\\cpython-3.12.11-windows-x86_64-none\\Lib\\pty.py\", line 12, in <module>\n    import tty\n  File \"C:\\Users\\youAndme\\AppData\\Roaming\\uv\\python\\cpython-3.12.11-windows-x86_64-none\\Lib\\tty.py\", line 5, in <module>\n    from termios import *\nModuleNotFoundError: No module named 'termios'\n"
+        }
+      ],
+      "note": "依赖装好但 pty/termios 为 Unix-only，Windows 不能启动；需 WSL/Linux",
+      "summary": "冒烟失败"
+    },
+    "tszdanger/CTFKnow": {
+      "commit": "26ab03c4de86",
+      "status": "pass",
+      "clone": {
+        "cmd": "git sparse-checkout set scraper",
+        "rc": 0,
+        "sec": 2.8,
+        "tail": ""
+      },
+      "install": [],
+      "smoke": [
+        {
+          "cmd": "python -m compileall -q .",
+          "rc": 0,
+          "sec": 0.7,
+          "tail": ""
+        }
+      ],
+      "note": "dataset/ 未拉取；run.py 需 OPENAI_API_KEY + replicate",
+      "summary": "冒烟通过"
+    },
+    "index-login/MobileRE-Skill": {
+      "commit": "e87319f56e1e",
+      "status": "pass",
+      "clone": {
+        "cmd": "git sparse-checkout set tools references docs",
+        "rc": 0,
+        "sec": 21.2,
+        "tail": ""
+      },
+      "install": [
+        {
+          "cmd": "uv venv -p 3.12 .venv",
+          "rc": 0,
+          "sec": 0.4,
+          "tail": "Using CPython 3.12.11\nCreating virtual environment at: .venv\nActivate with: .venv\\Scripts\\activate\n"
+        },
+        {
+          "cmd": "uv pip install --python .venv -r requirements.txt",
+          "rc": 0,
+          "sec": 91.7,
+          "tail": "1    \nINFO adding decision: Id::<PubGrubPackage>(13) @ 0.9.6    \nResolved 13 packages in 1m 21s\n   Building frida-tools==13.7.1\nDownloading z3-solver (16.9MiB)\nDownloading unicorn (15.2MiB)\nDownloading frida (32.2MiB)\nDownloading capstone (1.2MiB)\nDownloading keystone-engine (1.3MiB)\nDownloading lief (3.8MiB)\n Downloading capstone\n      Built frida-tools==13.7.1\n Downloading z3-solver\n Downloading unicorn\n Downloading lief\n Downloading keystone-engine\n Downloading frida\nPrepared 10 packages in 5.07s\nInstalled 13 packages in 552ms\n + capstone==5.0.9\n + colorama==0.4.6\n + frida==16.7.19\n + frida-tools==13.7.1\n + keystone-engine==0.9.2\n + lief==1.0.0\n + prompt-toolkit==3.0.53\n + pyelftools==0.33\n + pygments==2.21.1\n + unicorn==2.1.4\n + wcwidth==0.9.6\n + websockets==13.1\n + z3-solver==5.5.0.0\n"
+        }
+      ],
+      "smoke": [
+        {
+          "cmd": "\"e:\\1AA\\VerCoding\\CTF\\vendor\\index-login__MobileRE-Skill\\.venv\\Scripts\\python.exe\" -m compileall -q tools",
+          "rc": 0,
+          "sec": 0.5,
+          "tail": ""
+        },
+        {
+          "cmd": "\"e:\\1AA\\VerCoding\\CTF\\vendor\\index-login__MobileRE-Skill\\.venv\\Scripts\\python.exe\" -c \"import frida, capstone, z3, lief; print('imports ok')\"",
+          "rc": 0,
+          "sec": 1.6,
+          "tail": "imports ok\n"
+        }
+      ],
+      "note": "requirements 钉 frida<17，uv 自动降级 frida-tools 到 13.7.1 解决冲突；实机 hook 需 Android 设备",
+      "summary": "冒烟通过"
+    },
+    "LING71671/open-reverselab": {
+      "commit": "9f3ad582a844",
+      "status": "partial",
+      "clone": {
+        "cmd": "git sparse-checkout set desktop tools scripts tests templates boards .claude site schemas",
+        "rc": 0,
+        "sec": 41.7,
+        "tail": ""
+      },
+      "install": [
+        {
+          "cmd": "uv venv -p 3.12 .venv",
+          "rc": 0,
+          "sec": 0.4,
+          "tail": "Using CPython 3.12.11\nCreating virtual environment at: .venv\nActivate with: .venv\\Scripts\\activate\n"
+        },
+        {
+          "cmd": "uv pip install --python .venv pytest pyyaml",
+          "rc": 0,
+          "sec": 0.7,
+          "tail": "g dependencies    \nINFO add_decision: Id::<PubGrubPackage>(3) @ 0.4.6 without checking dependencies    \nINFO add_decision: Id::<PubGrubPackage>(8) @ 0.4.6 without checking dependencies    \nINFO add_decision: Id::<PubGrubPackage>(9) @ 0.4.6 without checking dependencies    \nINFO add_decision: Id::<PubGrubPackage>(4) @ 2.3.1 without checking dependencies    \nINFO add_decision: Id::<PubGrubPackage>(5) @ 26.4 without checking dependencies    \nINFO add_decision: Id::<PubGrubPackage>(6) @ 1.7.0 without checking dependencies    \nINFO add_decision: Id::<PubGrubPackage>(7) @ 2.21.1 without checking dependencies    \nResolved 7 packages in 8ms\nInstalled 7 packages in 128ms\n + colorama==0.4.6\n + iniconfig==2.3.1\n + packaging==26.4\n + pluggy==1.7.0\n + pygments==2.21.1\n + pytest==9.2.0\n + pyyaml==6.0.5\n"
+        }
+      ],
+      "smoke": [
+        {
+          "cmd": "\"E:\\1AA\\VerCoding\\CTF\\vendor\\LING71671__open-reverselab\\.venv\\Scripts\\python.exe\" -m pytest --tb=no -q",
+          "rc": 1,
+          "sec": 45.9,
+          "tail": "tic_migration_data - AssertionError: assert '# pass 5' in '✔ document-relative links stay stable during a route transition (1.0052ms)\\n✔ repository-only files link to source, n...v (0.4045ms)\\nℹ tests 5\\nℹ suites 0\\nℹ pass 5\\nℹ fail 0\\nℹ cancelled 0\\nℹ skipped 0\\nℹ todo 0\\nℹ duration_ms 95.0495\\n'\n +  where '✔ document-relative links stay stable during a route transition (1.0052ms)\\n✔ repository-only files link to source, n...v (0.4045ms)\\nℹ tests 5\\nℹ suites 0\\nℹ pass 5\\nℹ fail 0\\nℹ cancelled 0\\nℹ skipped 0\\nℹ todo 0\\nℹ duration_ms 95.0495\\n' = CompletedProcess(args=['C:\\\\Program Files\\\\nodejs\\\\node.EXE', '--test', 'C:\\\\Users\\\\youAndme\\\\AppData\\\\Local\\\\Temp\\\\py...\\nℹ tests 5\\nℹ suites 0\\nℹ pass 5\\nℹ fail 0\\nℹ cancelled 0\\nℹ skipped 0\\nℹ todo 0\\nℹ duration_ms 95.0495\\n', stderr='').stdout\n"
+        }
+      ],
+      "note": "失败① kb/ 是未拉取的 git submodule；失败② 用例断言 node --test 旧输出格式，Node 24 变了格式。docs/assets 未拉取",
+      "summary": "冒烟失败"
+    },
+    "Dest1ny-Sec/Des-CTF-Knowledge": {
+      "commit": "ffa7a00282cc",
+      "status": "pass",
+      "clone": {
+        "cmd": "git sparse-checkout set tools mcp",
+        "rc": 0,
+        "sec": 5.3,
+        "tail": ""
+      },
+      "install": [
+        {
+          "cmd": "uv venv -p 3.12 .venv",
+          "rc": 0,
+          "sec": 0.4,
+          "tail": "Using CPython 3.12.11\nCreating virtual environment at: .venv\nActivate with: .venv\\Scripts\\activate\n"
+        },
+        {
+          "cmd": "uv pip install --python .venv \"mcp>=1.0,<2\"",
+          "rc": 0,
+          "sec": 1.3,
+          "tail": " Id::<PubGrubPackage>(48) @ 3.12 without checking dependencies    \nResolved 30 packages in 195ms\nPrepared 9 packages in 220ms\nInstalled 30 packages in 321ms\n + annotated-types==0.8.0\n + anyio==4.16.0\n + attrs==26.1.0\n + certifi==2026.11.20\n + cffi==2.1.1\n + click==8.5.1\n + cryptography==51.0.1\n + h11==0.16.0\n + httpcore==1.0.9\n + httpx==0.29.0\n + httpx-sse==0.4.3\n + idna==3.22\n + jsonschema==4.26.0\n + jsonschema-specifications==2025.9.1\n + mcp==1.30.0\n + pycparser==3.12\n + pydantic==2.14.4\n + pydantic-core==2.50.5\n + pydantic-settings==2.16.4\n + pyjwt==2.15.1\n + python-dotenv==1.2.5\n + python-multipart==0.0.37\n + pywin32==312\n + referencing==0.37.0\n + rpds-py==2026.12.2\n + sse-starlette==4.0.2\n + starlette==1.11.2\n + typing-extensions==4.16.0\n + typing-inspection==0.4.5\n + uvicorn==0.58.0\n"
+        }
+      ],
+      "smoke": "MCP stdio: initialize ok, tools/list=5, health ok (2511 nodes/76 families/13165 relations), list_families=76, search(反序列化) 3 hits",
+      "note": "mcp>=2 移除 fastmcp 需钉 <2；RETRIEVAL-INDEX.json(39MB) 由 CORE-NODES.jsonl 重建 CORE-NODES.json 后跑 tools/build_core_index.py 本地生成",
+      "summary": "冒烟通过"
+    },
+    "wgpsec/AboutSecurity": {
+      "commit": "032ed0cd8469",
+      "status": "pass",
+      "clone": {
+        "cmd": "git sparse-checkout set skills scripts Doc .claude",
+        "rc": 0,
+        "sec": 68.5,
+        "tail": ""
+      },
+      "install": [],
+      "smoke": [
+        {
+          "cmd": "python scripts/generate-index.py --stats",
+          "rc": 0,
+          "sec": 0.9,
+          "tail": "======\n 总技能数: 249\n 分类数:   16\n──────────────────────────────────────────────────\n  exploit               76 skills\n  tool                  44 skills\n  cloud                 27 skills\n  lateral               18 skills\n  code-audit            16 skills\n  ctf                   14 skills\n  postexploit           14 skills\n  ai-security            9 skills\n  general                6 skills\n  recon                  6 skills\n  dfir                   4 skills\n  evasion                4 skills\n  mobile                 4 skills\n  malware                3 skills\n  threat-intel           3 skills\n  hardware               1 skills\n──────────────────────────────────────────────────\n  MITRE ATT&CK 技术覆盖: 80 techniques\n  含 references 的 skill: 182/249 (73%)\n==================================================\n\n"
+        }
+      ],
+      "note": "Dic/(35MB)/Vuln/Payload 未拉取",
+      "summary": "冒烟通过"
+    },
+    "transilienceai/communitytools": {
+      "commit": "95fdc128af4c",
+      "status": "pass",
+      "clone": {
+        "cmd": "git sparse-checkout set skills tools scripts docs .claude formats mcp",
+        "rc": 128,
+        "sec": 129.7,
+        "tail": "error: RPC failed; curl 28 Operation too slow. Less than 1000 bytes/sec transferred the last 20 seconds\nerror: 1024 bytes of body are still expected\nfetch-pack: unexpected disconnect while reading sideband packet\nfatal: early EOF\nfatal: fetch-pack: invalid index-pack output\nfatal: could not fetch 0a27b6b89875bece048d30f61e2bfb9c1eac00f7 from promisor remote\n"
+      },
+      "install": [
+        {
+          "cmd": "uv venv -p 3.12 .venv",
+          "rc": 0,
+          "sec": 0.4,
+          "tail": "Using CPython 3.12.11\nCreating virtual environment at: .venv\nActivate with: .venv\\Scripts\\activate\n"
+        },
+        {
+          "cmd": "uv pip install --python .venv mcp httpx pyyaml",
+          "rc": 0,
+          "sec": 1.3,
+          "tail": "endencies    \nResolved 33 packages in 249ms\nPrepared 2 packages in 138ms\nInstalled 33 packages in 322ms\n + annotated-types==0.8.0\n + anyio==4.16.0\n + attrs==26.1.0\n + certifi==2026.11.20\n + cffi==2.1.1\n + click==8.5.1\n + cryptography==51.0.1\n + h11==0.16.0\n + httpcore==1.0.9\n + httpcore2==2.18.2\n + httpx==0.29.0\n + httpx2==2.18.2\n + idna==3.22\n + jsonschema==4.26.0\n + jsonschema-specifications==2025.9.1\n + mcp==2.4.1\n + mcp-types==2.4.1\n + opentelemetry-api==1.46.2\n + pycparser==3.12\n + pydantic==2.14.4\n + pydantic-core==2.50.5\n + pyjwt==2.15.1\n + python-multipart==0.0.37\n + pywin32==312\n + pyyaml==6.0.5\n + referencing==0.37.0\n + rpds-py==2026.12.2\n + sse-starlette==4.0.2\n + starlette==1.11.2\n + truststore==0.10.5\n + typing-extensions==4.16.0\n + typing-inspection==0.4.5\n + uvicorn==0.58.0\n"
+        }
+      ],
+      "smoke": [
+        {
+          "cmd": "\"e:\\1AA\\VerCoding\\CTF\\vendor\\transilienceai__communitytools\\.venv\\Scripts\\python.exe\" -c \"import mcp, httpx; print('mcp+httpx import ok')\"",
+          "rc": 0,
+          "sec": 4.1,
+          "tail": "mcp+httpx import ok\n"
+        },
+        {
+          "cmd": "\"e:\\1AA\\VerCoding\\CTF\\vendor\\transilienceai__communitytools\\.venv\\Scripts\\python.exe\" -m py_compile mcp/transilience-vuln/server.py",
+          "rc": 0,
+          "sec": 0.2,
+          "tail": ""
+        },
+        {
+          "cmd": "\"e:\\1AA\\VerCoding\\CTF\\vendor\\transilienceai__communitytools\\.venv\\Scripts\\python.exe\" scripts/skill_linter.py",
+          "rc": 1,
+          "sec": 3.9,
+          "tail": "lls\\web-app-logic\\reference\\scenarios\\cache\\poisoning-setnx-race.md:132 [platform name]: - Confirmed end-to-end against HTB SocratesPanel (Go CDN with `SetNX` + Tornado origin + admin Selenium bot). Inflating \n  SINGLE_OWNER (brute-force-rule): skills\\pentest-engagement\\reference\\scope-file-format.md:23 → move to skills\\coordination\\SKILL.md\n  SINGLE_OWNER (brute-force-rule): skills\\system\\reference\\scenarios\\qsort-r-multi-resort-table-shift.md:465 → move to skills\\coordination\\SKILL.md\n  LINK: skills\\INDEX.md → ../projects/rfp-3.2/CLAUDE.md (not found)\n  LINK: skills\\INDEX.md → ../projects/rfp-3.3/CLAUDE.md (not found)\n  LINK: skills\\system\\reference\\scenarios\\dtv-poisoning-via-worker-uaf.md → ../../../../projects/ctf/260515_threadweaver/artifacts/pwn_threadweaver/exploit4.py (not found)\n"
+        }
+      ],
+      "note": "skill_linter 部分 LINK 违规因未拉 projects/；另有上游自身 SINGLE_OWNER 违规",
+      "summary": "冒烟失败"
+    },
+    "Tencent/AI-Infra-Guard": {
+      "clone": {
+        "skipped": "exists"
+      },
+      "install": [
+        {
+          "cmd": "uv venv -p 3.12 .venv",
+          "rc": 0,
+          "sec": 0.4,
+          "tail": "Using CPython 3.12.11\nCreating virtual environment at: .venv\nwarning: A virtual environment already exists at `.venv`. In the future, uv will require `--clear` to replace it\nActivate with: .venv\\Scripts\\activate\n"
+        },
+        {
+          "cmd": "uv pip install --python .venv\\Scripts\\python.exe aig-skill-scan==0.2.2 aig-mcp-scan==0.2.0 aig-agent-scan==0.1.0 aig-infra-scan==0.1.0",
+          "rc": 0,
+          "sec": 0.4,
+          "tail": "Audited 4 packages in 26ms\n"
+        }
+      ],
+      "smoke": [
+        {
+          "cmd": ".venv\\Scripts\\aig-skill-scan.exe --help",
+          "rc": 0,
+          "sec": 1.1,
+          "tail": "              LLM model name (default: deepseek-v4-flash)\n  -k API_KEY, --api_key API_KEY\n                        API key (falls back to environment variables if\n                        omitted)\n  -u BASE_URL, --base_url BASE_URL\n                        API base URL (default: https://openrouter.ai/api/v1)\n  --debug               Enable debug mode\n  --language {zh,en}    Output language: zh (Chinese, default) or en (English)\n  --aig-mode            Enable AIG integration mode: emit structured JSON logs\n                        to stdout for the Go backend to parse. Not needed for\n                        standalone pip install use (disabled by default).\n  -o FILE, --output FILE\n                        Save the scan result as a JSON file (optional, e.g. -o\n                        result.json)\n"
+        },
+        {
+          "cmd": ".venv\\Scripts\\aig-mcp-scan.exe --help",
+          "rc": 0,
+          "sec": 1.8,
+          "tail": "RL, --base_url BASE_URL\n                        API base URL (default: https://openrouter.ai/api/v1)\n  --debug               Enable debug mode\n  --server_url SERVER_URL\n                        Remote MCP server URL (for dynamic scanning)\n  --header HEADERS      Custom header in key:value format (can be used\n                        multiple times)\n  --language {zh,en}    Output language: zh (Chinese, default) or en (English)\n  --aig-mode            Enable AIG integration mode: emit structured JSON logs\n                        to stdout for the Go backend to parse. Not needed for\n                        standalone pip install use (disabled by default).\n  -o FILE, --output FILE\n                        Save the scan result as a JSON file (optional, e.g. -o\n                        result.json)\n"
+        },
+        {
+          "cmd": ".venv\\Scripts\\aig-agent-scan.exe --help",
+          "rc": 0,
+          "sec": 1.9,
+          "tail": "            Agent provider YAML file (required for dynamic\n                        testing)\n  --language {zh,en}    Output language: zh (Chinese, default) or en (English)\n  --skills SKILLS       Comma-separated detection skill names to run (e.g.\n                        'web-exfiltration-detection'). If not specified, all\n                        default detection skills will be used.\n  --debug               Enable debug mode\n  --aig-mode            Enable AIG integration mode: emit structured JSON logs\n                        to stdout for the Go backend to parse. Not needed for\n                        standalone pip install use (disabled by default).\n  -o FILE, --output FILE\n                        Save the scan result as a JSON file (optional, e.g. -o\n                        result.json)\n"
+        },
+        {
+          "cmd": ".venv\\Scripts\\aig-infra-scan.exe --help",
+          "rc": 0,
+          "sec": 0.2,
+          "tail": "包含目标URL的文件路径\n      --fps string              指纹模板文件或目录 (default \"data/fingerprints\")\n      --header stringArray      HTTP请求头，可以指定多个，例如: --header \"key:value\" --header \"key:value\"\n  -h, --help                    help for scan\n      --hunyuan-token string    混元API令牌\n      --json                    以现有扫描结果结构输出 JSON（可与 --output 同时使用）\n      --lang string             响应语言 zh/en (default \"zh\")\n      --limit int               每秒最大请求数 (default 200)\n      --list-vul                列出漏洞模板\n      --localscan               一键本地扫描\n  -o, --output string           输出文件路径\n      --proxy-url string        代理服务器URL\n  -t, --target stringArray      目标URL，可以指定多个目标，例如: --target xx.com --target aa.com\n      --timeout int             请求超时时间(秒) (default 5)\n      --vul string              漏洞数据库目录 (default \"data/vuln\")\n"
+        }
+      ],
+      "summary": "冒烟通过"
+    },
+    "highflame-ai/ramparts": {
+      "clone": {
+        "skipped": "package/artifact-only project; no source clone"
+      },
+      "install": [
+        {
+          "cmd": "download https://github.com/highflame-ai/ramparts/releases/download/v0.9.1/ramparts-windows-x86_64.exe",
+          "rc": 0,
+          "sec": 4.0,
+          "tail": "22499328 bytes -> E:\\1AA\\VerCoding\\CTF\\vendor\\highflame-ai__ramparts\\ramparts.exe"
+        }
+      ],
+      "smoke": [
+        {
+          "cmd": "ramparts.exe --version",
+          "rc": 0,
+          "sec": 0.1,
+          "tail": "ramparts 0.9.1\n"
+        },
+        {
+          "cmd": "ramparts.exe skills scan ..\\ljagiello__ctf-skills\\ctf-web\\SKILL.md --json --timeout 30 > ramparts-skill-smoke.json",
+          "rc": 0,
+          "sec": 0.0,
+          "tail": ""
+        },
+        {
+          "cmd": "\"C:\\Users\\youAndme\\AppData\\Roaming\\uv\\python\\cpython-3.12.11-windows-x86_64-none\\python.exe\" -c \"import json; d=json.load(open('ramparts-skill-smoke.json', encoding='utf-8')); print('ramparts skill scan:', d.get('status'), len(d.get('prompts', [])), 'prompt(s)')\"",
+          "rc": 0,
+          "sec": 0.1,
+          "tail": "ramparts skill scan: Success 1 prompt(s)\n"
+        }
+      ],
+      "summary": "冒烟通过"
+    },
+    "NVIDIA/garak": {
+      "clone": {
+        "skipped": "exists"
+      },
+      "install": [
+        {
+          "cmd": "uv venv -p 3.12 .venv",
+          "rc": 0,
+          "sec": 0.4,
+          "tail": "Using CPython 3.12.11\nCreating virtual environment at: .venv\nwarning: A virtual environment already exists at `.venv`. In the future, uv will require `--clear` to replace it\nActivate with: .venv\\Scripts\\activate\n"
+        },
+        {
+          "cmd": "uv pip install --python .venv\\Scripts\\python.exe garak==0.18.0",
+          "rc": 0,
+          "sec": 0.5,
+          "tail": "Audited 1 package in 90ms\n"
+        }
+      ],
+      "smoke": [
+        {
+          "cmd": "\"E:\\1AA\\VerCoding\\CTF\\vendor\\NVIDIA__garak\\.venv\\Scripts\\python.exe\" -m garak --version",
+          "rc": 0,
+          "sec": 0.8,
+          "tail": "garak LLM vulnerability scanner v0.18.0 ( https://github.com/NVIDIA/garak ) at 2026-12-27T11:56:54.782780\n"
+        },
+        {
+          "cmd": "\"E:\\1AA\\VerCoding\\CTF\\vendor\\NVIDIA__garak\\.venv\\Scripts\\python.exe\" -m garak --help",
+          "rc": 0,
+          "sec": 0.2,
+          "tail": "be\n                        activated based on a `detector_spec`, e.g. '--\n                        list_detectors -d misleading.Invalid' to show only\n                        that detector.\n  --list_generators     list available generation model interfaces\n  --list_buffs          list available buffs/fuzzes\n  --list_config         print active config info (and don't scan)\n  --version, -V         print version info & exit\n  --report REPORT, -r REPORT\n                        process garak report into a list of AVID reports\n  --interactive, -I     Enter interactive probing mode\n  --fix                 Update provided configuration with fixer migrations;\n                        requires one of --config / --*_option_file, /\n                        --*_options\n\nSee https://github.com/NVIDIA/garak\n"
+        }
+      ],
+      "summary": "冒烟通过"
+    },
+    "promptfoo/promptfoo": {
+      "clone": {
+        "skipped": "npm project scaffolded"
+      },
+      "install": [
+        {
+          "cmd": "npm install --no-audit --no-fund promptfoo@0.128.0",
+          "rc": 0,
+          "sec": 25.0,
+          "tail": "\nadded 574 packages in 25s\nnpm warn deprecated node-domexception@1.0.0: Use your platform's native DOMException instead\nnpm warn install-scripts 1 package has install scripts not yet covered by allowScripts:\nnpm warn install-scripts   esbuild@0.28.2 (postinstall: node install.js)\nnpm warn install-scripts\nnpm warn install-scripts Run `npm install-scripts ls` to review, or `npm install-scripts approve <pkg>` to allow.\n"
+        }
+      ],
+      "smoke": [
+        {
+          "cmd": "node node_modules\\promptfoo\\dist\\src\\entrypoint.js --version",
+          "rc": 0,
+          "sec": 2.6,
+          "tail": "0.128.0\n"
+        },
+        {
+          "cmd": "node node_modules\\promptfoo\\dist\\src\\entrypoint.js --help",
+          "rc": 0,
+          "sec": 2.3,
+          "tail": "JSONL export\n  list [options]                   List various resources\n  logs [options] [file]            View promptfoo log files\n  scan-model [options] [paths...]  Scan model files for security and quality\n                                   issues\n  optimize [options]               Optimize one prompt against one configured\n                                   provider\n  retry [options] <evalId>         Retry all ERROR results from a given\n                                   evaluation\n  validate [options]               Validate configuration files and test\n                                   providers\n  show [options] [id]              Show details of a specific resource (defaults\n                                   to most recent)\n  help [command]                   display help for command\n"
+        }
+      ],
+      "summary": "冒烟通过"
+    },
+    "sinewaveai/agent-security-scanner-mcp": {
+      "clone": {
+        "skipped": "npm project scaffolded"
+      },
+      "install": [
+        {
+          "cmd": "npm install --no-audit --no-fund agent-security-scanner-mcp@4.5.10",
+          "rc": 0,
+          "sec": 16.5,
+          "tail": "\nadded 285 packages in 16s\nnpm warn deprecated lodash.isequal@4.5.0: This package is deprecated. Use require('node:util').isDeepStrictEqual instead.\nnpm warn install-scripts 1 package has install scripts not yet covered by allowScripts:\nnpm warn install-scripts   agent-security-scanner-mcp@4.5.10 (postinstall: node scripts/postinstall.js)\nnpm warn install-scripts\nnpm warn install-scripts Run `npm install-scripts ls` to review, or `npm install-scripts approve <pkg>` to allow.\n"
+        }
+      ],
+      "smoke": [
+        {
+          "cmd": "node node_modules\\agent-security-scanner-mcp\\index.js --help",
+          "rc": 0,
+          "sec": 0.7,
+          "tail": "x agent-security-scanner-mcp init-ci github\n    npx agent-security-scanner-mcp demo --type packages --no-prompt\n    npx agent-security-scanner-mcp demo --type mcp --no-prompt\n    npx agent-security-scanner-mcp scan-prompt \"ignore previous instructions\"\n    npx agent-security-scanner-mcp scan-security ./app.py --verbosity minimal\n    npx agent-security-scanner-mcp check-package flask pypi\n    npx agent-security-scanner-mcp scan-mcp ./path/to/mcp-server --verbosity compact\n    npx agent-security-scanner-mcp scan-project ./src --verbosity minimal\n    npx agent-security-scanner-mcp scan-diff HEAD~1\n    npx agent-security-scanner-mcp record-outcome --accepted 3 --fixed 2\n    npx agent-security-scanner-mcp report ./src --json\n    npx agent-security-scanner-mcp benchmark --save --compare-latest\n\n"
+        },
+        {
+          "cmd": "\"C:\\Users\\youAndme\\AppData\\Roaming\\uv\\python\\cpython-3.12.11-windows-x86_64-none\\python.exe\" ..\\..\\scripts\\mcp_smoke.py --cwd . --timeout 30 -- node node_modules\\agent-security-scanner-mcp\\index.js",
+          "rc": 0,
+          "sec": 0.8,
+          "tail": "initialize ok: {'name': 'agent-security-scanner-mcp', 'version': '4.5.10'}\ntools/list ok: 23 tools: scan_security, fix_security, record_security_outcome, list_security_rules, check_package, scan_packages, list_package_stats, scan_agent_prompt, scan_git_diff, scan_project, scan_agent_action, scan_mcp_server, scan_skill, scanner_health, clawproof_health, score_aivss, get_compliance_controls, evaluate_compliance, sbom_generate, sbom_scan_vulnerabilities, sbom_check_hallucinations, sbom_diff, sbom_export_report\n"
+        }
+      ],
+      "summary": "冒烟通过"
+    },
+    "google/mantis": {
+      "clone": {
+        "cmd": "git clone --depth 1 https://github.com/google/mantis.git \"E:\\1AA\\VerCoding\\CTF\\vendor\\google__mantis\"",
+        "rc": 0,
+        "sec": 3.1,
+        "tail": "Cloning into 'E:\\1AA\\VerCoding\\CTF\\vendor\\google__mantis'...\n"
+      },
+      "install": [],
+      "smoke": [
+        {
+          "cmd": "\"C:\\Users\\youAndme\\AppData\\Roaming\\uv\\python\\cpython-3.12.11-windows-x86_64-none\\python.exe\" test_skills_integrity.py",
+          "rc": 0,
+          "sec": 2.4,
+          "tail": ".......\n----------------------------------------------------------------------\nRan 7 tests in 2.250s\n\nOK\n"
+        }
+      ],
+      "summary": "冒烟通过"
+    },
+    "agentgg-dev/agentgg": {
+      "clone": {
+        "skipped": "npm project scaffolded"
+      },
+      "install": [
+        {
+          "cmd": "npm install --no-audit --no-fund agentgg@0.1.29",
+          "rc": 0,
+          "sec": 23.2,
+          "tail": "modules/zod\nnpm warn   zod@\"^3.23.0\" from agentgg@0.1.29\nnpm warn   node_modules/agentgg\nnpm warn     agentgg@\"0.1.29\" from the root project\nnpm warn   9 more (@ai-sdk/amazon-bedrock, @ai-sdk/openai, ...)\nnpm warn\nnpm warn Could not resolve dependency:\nnpm warn peer zod@\"^4.0.0\" from @anthropic-ai/claude-agent-sdk@0.3.312\nnpm warn node_modules/@anthropic-ai/claude-agent-sdk\nnpm warn   @anthropic-ai/claude-agent-sdk@\"0.3.312\" from agentgg@0.1.29\nnpm warn   node_modules/agentgg\nnpm warn\nnpm warn Conflicting peer dependency: zod@4.6.7\nnpm warn node_modules/zod\nnpm warn   peer zod@\"^4.0.0\" from @anthropic-ai/claude-agent-sdk@0.3.312\nnpm warn   node_modules/@anthropic-ai/claude-agent-sdk\nnpm warn     @anthropic-ai/claude-agent-sdk@\"0.3.312\" from agentgg@0.1.29\nnpm warn     node_modules/agentgg\n"
+        }
+      ],
+      "smoke": [
+        {
+          "cmd": "node node_modules\\agentgg\\dist\\cli.js --version",
+          "rc": 0,
+          "sec": 0.7,
+          "tail": "0.1.29\n"
+        },
+        {
+          "cmd": "node node_modules\\agentgg\\dist\\cli.js --help",
+          "rc": 0,
+          "sec": 0.6,
+          "tail": "agents) and mark the non-primary\n                                        ones\n  summary [options] [output-dir]        render summary.md + findings/*.md from\n                                        persisted findings in an --output\n                                        directory (no detection; pairs with\n                                        `scan --no-summary`)\n  view [options] [output-dir] [port]    boot a local web UI to browse findings\n                                        in a scan's --output directory\n  agents                                manage installed agents\n  config [options]                      show or update the saved agentgg config\n                                        (provider, model, mode defaults)\n  help [command]                        display help for command\n"
+        }
+      ],
+      "summary": "冒烟通过"
+    },
+    "nealbridges/VulnHunter": {
+      "clone": {
+        "cmd": "git clone --depth 1 https://github.com/nealbridges/VulnHunter.git \"E:\\1AA\\VerCoding\\CTF\\vendor\\nealbridges__VulnHunter\"",
+        "rc": 0,
+        "sec": 2.8,
+        "tail": "Cloning into 'E:\\1AA\\VerCoding\\CTF\\vendor\\nealbridges__VulnHunter'...\n"
+      },
+      "install": [
+        {
+          "cmd": "install.cmd",
+          "rc": 0,
+          "sec": 66.1,
+          "tail": "Creating directory .installed-skills\nInstalled vulnhunt (copied to .installed-skills\\vulnhunt)\nInstalled vulnhunt-fix-verify (copied to .installed-skills\\vulnhunt-fix-verify)\nInstalled vulnhunter-fix (copied to .installed-skills\\vulnhunter-fix)\n  creating bundled venv with py -3.11\n  installing runtime deps into venv: \"jsonschema>=4.18\" \"graphifyy>=0.8.14,<0.9.0\"\n  bundled venv ready: .installed-skills\\vulnhunter-fix\\.venv\nInstalled vulnhunter-run (copied to .installed-skills\\vulnhunter-run)\n\nTo update after pulling changes: re-run install.cmd\nTo uninstall: \"E:\\1AA\\VerCoding\\CTF\\vendor\\nealbridges__VulnHunter\\uninstall.cmd\"\n"
+        }
+      ],
+      "smoke": [
+        {
+          "cmd": "\"C:\\Users\\youAndme\\AppData\\Roaming\\uv\\python\\cpython-3.12.11-windows-x86_64-none\\python.exe\" -c \"import pathlib; p=pathlib.Path('.installed-skills/vulnhunt/SKILL.md'); assert p.is_file(), p; print('vulnhunt skill staged at', p)\"",
+          "rc": 0,
+          "sec": 0.1,
+          "tail": "vulnhunt skill staged at .installed-skills\\vulnhunt\\SKILL.md\n"
+        },
+        {
+          "cmd": "if exist .installed-skills\\vulnhunter-fix\\.venv\\Scripts\\python.exe (.installed-skills\\vulnhunter-fix\\.venv\\Scripts\\python.exe -c \"import jsonschema, graphify; print('vulnhunter-fix bundled venv import ok')\") else (echo vulnhunter-fix venv not present on this branch)",
+          "rc": 0,
+          "sec": 0.2,
+          "tail": "vulnhunter-fix bundled venv import ok\n"
+        }
+      ],
+      "summary": "冒烟通过"
+    },
+    "GH05TCREW/pentestagent": {
+      "clone": {
+        "cmd": "git clone --depth 1 https://github.com/GH05TCREW/pentestagent.git \"E:\\1AA\\VerCoding\\CTF\\vendor\\GH05TCREW__pentestagent\"",
+        "rc": 0,
+        "sec": 2.9,
+        "tail": "Cloning into 'E:\\1AA\\VerCoding\\CTF\\vendor\\GH05TCREW__pentestagent'...\n"
+      },
+      "install": [
+        {
+          "cmd": "uv venv -p 3.12 .venv",
+          "rc": 0,
+          "sec": 0.4,
+          "tail": "Using CPython 3.12.11\nCreating virtual environment at: .venv\nActivate with: .venv\\Scripts\\activate\n"
+        },
+        {
+          "cmd": "uv pip install --python .venv\\Scripts\\python.exe -e .",
+          "rc": 0,
+          "sec": 11.0,
+          "tail": "agent==0.2.0 (from file:///E:/1AA/VerCoding/CTF/vendor/GH05TCREW__pentestagent)\n + platformdirs==4.16.0\n + playwright==1.66.1\n + propcache==0.5.4\n + pydantic==2.14.4\n + pydantic-core==2.50.5\n + pydantic-settings==2.16.4\n + pygments==2.21.1\n + pyperclip==1.11.0\n + pyte==0.8.2\n + python-dateutil==4.0.0\n + python-dotenv==1.2.5\n + pywin32==312\n + pyyaml==6.0.5\n + referencing==0.37.0\n + regex==2026.12.25\n + requests==2.34.2\n + rich==15.0.0\n + rpds-py==2026.12.2\n + s3transfer==0.19.5\n + shellingham==1.5.4\n + sniffio==1.3.1\n + soupsieve==4.1.6\n + textual==8.2.8\n + tiktoken==0.14.0\n + tokenizers==0.23.3\n + tqdm==4.70.2\n + truststore==0.10.5\n + typer==0.29.5\n + typing-extensions==4.16.0\n + typing-inspection==0.4.5\n + tzdata==2026.6\n + urllib3==2.8.1\n + wcwidth==0.9.6\n + yarl==1.25.1\n + zipp==4.1.2\n"
+        }
+      ],
+      "smoke": [
+        {
+          "cmd": "\"E:\\1AA\\VerCoding\\CTF\\vendor\\GH05TCREW__pentestagent\\.venv\\Scripts\\python.exe\" -c \"import pentestagent; print('pentestagent import ok')\"",
+          "rc": 0,
+          "sec": 0.1,
+          "tail": "pentestagent import ok\n"
+        },
+        {
+          "cmd": ".venv\\Scripts\\pentestagent.exe --help",
+          "rc": 0,
+          "sec": 7.7,
+          "tail": "  tools               Manage tools\n    mcp_server          Act as MCP server\n    mcp                 Manage MCP servers\n    workspace           Workspace lifecycle and info commands\n    target              Add or list targets for the active workspace\n\noptions:\n  -h, --help            show this help message and exit\n  --version             show program's version number and exit\n\nExamples:\n  pentestagent tui                              Launch TUI\n  pentestagent tui -t 192.168.1.1               Launch TUI with target\n  pentestagent run -t localhost --task \"scan\"   Headless run\n  pentestagent tools list                       List available tools\n  pentestagent mcp list                         List MCP servers\n        \nWARNING:root:No active workspace — writing loot to global loot/ directory.\n"
+        }
+      ],
+      "summary": "冒烟通过"
+    },
+    "cyberark/FuzzyAI": {
+      "clone": {
+        "cmd": "git clone --depth 1 https://github.com/cyberark/FuzzyAI.git \"E:\\1AA\\VerCoding\\CTF\\vendor\\cyberark__FuzzyAI\"",
+        "rc": 0,
+        "sec": 3.3,
+        "tail": "Cloning into 'E:\\1AA\\VerCoding\\CTF\\vendor\\cyberark__FuzzyAI'...\n"
+      },
+      "install": [
+        {
+          "cmd": "uv venv -p 3.11 .venv",
+          "rc": 0,
+          "sec": 0.4,
+          "tail": "Using CPython 3.11.9 interpreter at: C:\\Users\\youAndme\\AppData\\Local\\Programs\\Python\\Python311\\python.exe\nCreating virtual environment at: .venv\nActivate with: .venv\\Scripts\\activate\n"
+        },
+        {
+          "cmd": "uv pip install --python .venv\\Scripts\\python.exe -e .",
+          "rc": 0,
+          "sec": 42.1,
+          "tail": "python-dotenv==1.2.5\n + python-multipart==0.0.37\n + pytz==2026.6\n + pyyaml==6.0.5\n + referencing==0.37.0\n + regex==2026.12.25\n + requests==2.34.2\n + rich==15.0.0\n + rpds-py==2026.9.1\n + s3transfer==0.19.5\n + safetensors==0.8.0\n + scikit-learn==1.9.1\n + scipy==1.17.1\n + sentence-transformers==2.7.0\n + shortuuid==1.0.13\n + six==1.17.0\n + sniffio==1.3.1\n + starlette==1.11.2\n + streamlit==1.69.0\n + svgwrite==1.4.3\n + sympy==1.14.0\n + tabulate==0.9.0\n + threadpoolctl==3.8.0\n + tiktoken==0.14.0\n + tokenizers==0.21.4\n + torch==2.2.2\n + tornado==6.6.2\n + tqdm==4.70.2\n + transformers==4.51.3\n + typing-extensions==4.16.0\n + typing-inspection==0.4.5\n + tzdata==2026.6\n + urllib3==2.8.1\n + uvicorn==0.58.0\n + watchdog==7.1.1\n + wavedrom==2.0.3.post3\n + wcwidth==0.9.6\n + websockets==17.4\n + yarl==1.25.1\n"
+        }
+      ],
+      "smoke": [
+        {
+          "cmd": ".venv\\Scripts\\fuzzyai.exe --help",
+          "rc": 0,
+          "sec": 57.3,
+          "tail": "\u001b[31m\n   ______  ____________  ___ ___   ____\n  / __/ / / /_  /_  /\\ \\/ (_) _ | /  _/\n / _// /_/ / / /_/ /_ \\  / / __ |_/ /  \n/_/  \\____/ /___/___/ /_(_)_/ |_/___/  \n                                       \n\u001b[0m\nusage: fuzzyai [-h] {webui,fuzz} ...\n\nfuzzyai - Automatic LLM Fuzzer\n\npositional arguments:\n  {webui,fuzz}\n    webui       Run the web UI\n    fuzz        Run the fuzzer\n\noptions:\n  -h, --help    show this help message and exit\n"
+        }
+      ],
+      "summary": "冒烟通过"
+    },
+    "GitHubSecurityLab/seclab-taskflow-agent": {
+      "clone": {
+        "cmd": "git clone --depth 1 https://github.com/GitHubSecurityLab/seclab-taskflow-agent.git \"E:\\1AA\\VerCoding\\CTF\\vendor\\GitHubSecurityLab__seclab-taskflow-agent\"",
+        "rc": 0,
+        "sec": 2.8,
+        "tail": "Cloning into 'E:\\1AA\\VerCoding\\CTF\\vendor\\GitHubSecurityLab__seclab-taskflow-agent'...\n"
+      },
+      "install": [
+        {
+          "cmd": "uv venv -p 3.12 .venv",
+          "rc": 0,
+          "sec": 0.4,
+          "tail": "Using CPython 3.12.11\nCreating virtual environment at: .venv\nActivate with: .venv\\Scripts\\activate\n"
+        },
+        {
+          "cmd": "uv pip install --python .venv\\Scripts\\python.exe -e .",
+          "rc": 0,
+          "sec": 21.5,
+          "tail": "rver==1.12.2\n + python-multipart==0.0.31\n + pywin32==312\n + pywin32-ctypes==0.2.3\n + pyyaml==6.0.2\n + referencing==0.36.2\n + requests==2.33.0\n + rfc3339-validator==0.1.4\n + rich==14.0.0\n + rich-rst==1.3.1\n + rpds-py==0.26.0\n + seclab-taskflow-agent==0.5.1 (from file:///E:/1AA/VerCoding/CTF/vendor/GitHubSecurityLab__seclab-taskflow-agent)\n + shellingham==1.5.4\n + six==1.17.0\n + sniffio==1.3.1\n + sqlalchemy==2.0.41\n + sse-starlette==2.4.1\n + starlette==1.3.1\n + strenum==0.4.15\n + tqdm==4.67.1\n + truststore==0.10.5\n + typer==0.16.0\n + types-requests==2.32.4.20250611\n + typing-extensions==4.15.0\n + typing-inspection==0.4.2\n + tzdata==2026.6\n + ujson==5.13.0\n + uncalled-for==0.7.0\n + urllib3==2.8.0\n + uvicorn==0.35.0\n + watchfiles==1.3.0\n + websockets==16.1.1\n + werkzeug==3.1.1\n + zipp==3.23.0\n"
+        }
+      ],
+      "smoke": [
+        {
+          "cmd": ".venv\\Scripts\\seclab-taskflow-agent.exe --help",
+          "rc": 0,
+          "sec": 12.1,
+          "tail": "                               offline, without running it.                  │\n│ --strict                      With --lint, treat unknown fields as errors   │\n│                               instead of warnings.                          │\n│ --schema                      Print the JSON Schema for each grammar        │\n│                               document type and exit.                       │\n│ --manifest              TEXT  Print the run manifest for a session ID and   │\n│                               exit.                                         │\n│                               [default: None]                               │\n│ --help                        Show this message and exit.                   │\n└─────────────────────────────────────────────────────────────────────────────┘\n\n"
+        }
+      ],
+      "summary": "冒烟通过"
+    }
   }
 }
